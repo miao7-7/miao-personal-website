@@ -1,0 +1,1747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Miao Sui Man, Interpreter &amp; Translation Researcher</title>
+<meta name="description" content="Miao Sui Man, English interpreter and translation researcher based in Hong Kong, Guangzhou and Beijing. Government foreign affairs and emergency interpreting, AI-assisted translation research." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf7f1;
+    --bg-soft:#f3ede1;
+    --card:#ffffff;
+    --ink:#152635;
+    --ink-soft:#43586a;
+    --muted:#71808e;
+    --navy:#0e2233;
+    --navy-2:#12304a;
+    --sand:#b98d4f;
+    --sand-bright:#d4ab63;
+    --line:#e4dac8;
+    --line-soft:#ece5d6;
+    --chip:#f1e9da;
+    --dark-bg:#0b1c2b;
+    --dark-card:#122a3f;
+    --dark-ink:#eef2f0;
+    --dark-muted:#9db2c0;
+    --shadow:0 18px 44px rgba(21,38,53,.10);
+    --radius:14px;
+    --serif:"Playfair Display","Noto Serif TC","Noto Serif SC",Georgia,serif;
+    --sans:"Source Sans 3","Noto Sans TC","Noto Sans SC",-apple-system,"PingFang TC","PingFang SC","Microsoft JhengHei","Microsoft YaHei",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1a26;
+      --bg-soft:#10222f;
+      --card:#132635;
+      --ink:#edf1ec;
+      --ink-soft:#c3d0d8;
+      --muted:#93a7b4;
+      --line:#24404f;
+      --line-soft:#1d3547;
+      --chip:#1a3040;
+      --shadow:0 18px 44px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer;min-height:44px}
+  ::selection{background:var(--sand);color:#fff}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav{display:flex;align-items:center;gap:20px;height:64px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.05rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--sand);font-weight:600}
+  nav.links{display:flex;gap:4px;margin-left:auto}
+  nav.links a{
+    text-decoration:none;font-size:.92rem;font-weight:600;color:var(--ink-soft);
+    padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover{color:var(--ink);background:var(--chip)}
+  .lang-toggle{
+    display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);flex:none;
+  }
+  .lang-toggle button{
+    border:0;background:transparent;padding:0 16px;font-size:.88rem;font-weight:700;color:var(--muted);min-height:44px;
+  }
+  .lang-toggle button[aria-pressed="true"]{background:var(--navy);color:#f5ead2}
+  @media (prefers-color-scheme: dark){
+    .lang-toggle button[aria-pressed="true"]{background:var(--sand);color:#14232f}
+  }
+  .menu-btn{
+    display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;
+    width:44px;height:44px;min-height:44px;padding:0;flex:none;
+    align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .menu-btn span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px}
+  @media (max-width:1120px){ nav.links{display:none} .menu-btn{display:inline-flex;margin-left:auto} }
+  @media (max-width:480px){ .lang-toggle button{padding:0 10px;font-size:.8rem} .brand{font-size:.95rem} }
+  section[id]{scroll-margin-top:84px}
+  /* Mobile menu */
+  .mobile-menu{
+    display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);
+    border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(21,38,53,.12);
+    padding:8px 12px 14px;
+  }
+  .mobile-menu.open{display:block}
+  .mobile-menu a{
+    display:flex;align-items:center;min-height:48px;padding:10px 14px;border-radius:10px;
+    text-decoration:none;font-weight:600;color:var(--ink-soft);font-size:1rem;
+  }
+  .mobile-menu a:hover,.mobile-menu a:active{background:var(--chip);color:var(--ink)}
+  @media (min-width:1121px){ .mobile-menu{display:none!important} .menu-btn{display:none!important} }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:132px 0 72px;background:linear-gradient(180deg,var(--bg-soft),var(--bg) 78%)}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .hero-kicker{
+    display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--sand);
+  }
+  .hero-kicker::before{content:"";width:34px;height:1px;background:var(--sand)}
+  h1{
+    font-family:var(--serif);font-weight:600;line-height:1.08;margin:18px 0 6px;
+    font-size:clamp(2.6rem,6vw,4.3rem);letter-spacing:.005em;
+  }
+  .hero-role{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.4vw,1.45rem);color:var(--navy-2);margin:20px 0 16px;max-width:34ch}
+  @media (prefers-color-scheme: dark){ .hero-role{color:var(--sand-bright)} }
+  .hero-sub{color:var(--ink-soft);max-width:52ch;margin:0 0 28px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:.95rem;
+    padding:0 24px;min-height:48px;border-radius:999px;border:1px solid transparent;transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--navy);color:#f7efdb;box-shadow:0 10px 24px rgba(14,34,51,.22)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--sand)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:40px;border-top:1px solid var(--line)}
+  .hero-stats div{padding:16px 26px 0 0;margin-right:26px}
+  .hero-stats b{font-family:var(--serif);font-size:1.7rem;font-weight:700;display:block;line-height:1;color:var(--navy-2)}
+  @media (prefers-color-scheme: dark){ .hero-stats b{color:var(--sand-bright)} }
+  .hero-stats span{font-size:.82rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+  .hero-photo{position:relative}
+  .hero-photo::before{
+    content:"";position:absolute;inset:22px -18px -18px 22px;border:1px solid var(--sand);border-radius:var(--radius);opacity:.55;
+  }
+  .hero-photo img{
+    position:relative;width:100%;height:560px;object-fit:cover;object-position:50% 22%;
+    border-radius:var(--radius);box-shadow:var(--shadow);
+  }
+  .hero-photo figcaption{
+    position:absolute;left:18px;bottom:18px;background:rgba(11,28,43,.78);color:#f3ead6;
+    padding:8px 14px;border-radius:8px;font-size:.82rem;font-weight:600;letter-spacing:.03em;backdrop-filter:blur(4px);
+  }
+  @media (max-width:900px){
+    .hero{padding-top:104px}
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero-photo img{height:440px}
+    .hero-photo::before{inset:14px -8px -8px 14px}
+  }
+
+  /* ---------- Sections ---------- */
+  section{padding:84px 0}
+  .sec-head{margin-bottom:42px;max-width:640px}
+  .sec-kicker{font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin:0 0 10px}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.15;margin:0 0 12px}
+  .sec-head p{color:var(--ink-soft);margin:0}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:340px 1fr;gap:52px;align-items:start}
+  .about-photo img{width:100%;height:430px;object-fit:cover;object-position:50% 12%;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .about-photo figcaption{margin-top:12px;font-size:.85rem;color:var(--muted);text-align:center;font-style:italic;font-family:var(--serif)}
+  .about-body p{margin:0 0 18px;color:var(--ink-soft);font-size:1.04rem}
+  .about-body p strong{color:var(--ink)}
+  .fact-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+  .fact{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px}
+  .fact b{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sand);margin-bottom:6px}
+  .fact span{font-weight:600;font-size:.95rem;line-height:1.45;display:block}
+  @media (max-width:900px){
+    .about-grid{grid-template-columns:1fr;gap:32px}
+    .about-photo{max-width:340px}
+    .fact-list{grid-template-columns:1fr}
+  }
+
+  /* Experience timeline */
+  #experience{background:var(--bg-soft)}
+  .timeline{position:relative;margin-left:8px;padding-left:38px}
+  .timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .t-item{position:relative;padding-bottom:44px}
+  .t-item:last-child{padding-bottom:0}
+  .t-item::before{
+    content:"";position:absolute;left:-38px;top:8px;width:11px;height:11px;border-radius:50%;
+    background:var(--bg-soft);border:2px solid var(--sand);
+  }
+  .t-item.current::before{background:var(--sand)}
+  .t-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+  .t-date{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sand)}
+  .t-now{font-size:.72rem;font-weight:700;letter-spacing:.08em;background:var(--sand);color:#fff;padding:3px 9px;border-radius:999px;text-transform:uppercase}
+  .t-item h3{font-family:var(--serif);font-size:1.42rem;font-weight:600;margin:6px 0 2px}
+  .t-org{font-weight:700;color:var(--ink-soft);margin:0 0 10px;font-size:.98rem}
+  .t-item p.desc{color:var(--ink-soft);margin:0 0 14px;max-width:68ch}
+  .t-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:.8rem;font-weight:600;background:var(--card);border:1px solid var(--line);color:var(--ink-soft);padding:6px 12px;border-radius:999px}
+  .metric-row{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}
+  .metric{background:var(--navy);color:#f2e8d2;border-radius:10px;padding:10px 16px;font-size:.88rem;font-weight:600}
+  .metric b{font-family:var(--serif);font-size:1.15rem;margin-right:6px;color:var(--sand-bright)}
+
+  /* Education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .edu-card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:30px;box-shadow:0 6px 20px rgba(21,38,53,.05)}
+  .edu-card .t-date{margin-bottom:8px;display:block}
+  .edu-card h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin:0 0 4px}
+  .edu-card .school{font-weight:700;color:var(--ink-soft);margin:0 0 12px}
+  .edu-card p{color:var(--ink-soft);margin:0}
+  .research{margin-top:22px;background:var(--navy);color:#e9eef0;border-radius:var(--radius);padding:32px}
+  .research h3{font-family:var(--serif);font-weight:600;font-size:1.3rem;margin:0 0 10px;color:#f5ead2}
+  .research p{margin:0;color:#c6d3dc;max-width:75ch}
+  .research .t-tags{margin-top:18px}
+  .research .tag{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#e9eef0}
+  @media (max-width:820px){ .edu-grid{grid-template-columns:1fr} }
+
+  /* Languages & skills */
+  #skills{background:var(--bg-soft)}
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
+  .lang-row{margin-bottom:24px}
+  .lang-row:last-child{margin-bottom:0}
+  .lang-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+  .lang-top b{font-size:1.02rem}
+  .lang-top span{font-size:.85rem;color:var(--muted);font-weight:600;text-align:right}
+  .bar{height:8px;border-radius:99px;background:var(--line-soft);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sand),var(--sand-bright));transition:width 1.1s cubic-bezier(.22,.8,.3,1)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;
+    font-size:.9rem;font-weight:600;color:var(--ink-soft);
+  }
+  .chip.hot{background:var(--navy);border-color:var(--navy);color:#f2e8d2}
+  @media (max-width:820px){ .skills-grid{grid-template-columns:1fr;gap:36px} }
+
+  /* AI Creations */
+  .create-grid{display:grid;grid-template-columns:330px 1fr;gap:52px;align-items:center}
+  .video-frame{position:relative;margin:0}
+  .video-frame::before{
+    content:"";position:absolute;inset:16px -14px -14px 16px;border:1px solid var(--sand);border-radius:20px;opacity:.55;pointer-events:none;
+  }
+  .video-shell{
+    position:relative;background:var(--navy);border-radius:20px;padding:10px;box-shadow:var(--shadow);
+  }
+  .video-shell video{
+    display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#06111c;
+  }
+  .video-badge{
+    position:absolute;top:-13px;left:20px;z-index:3;background:var(--navy);color:#f5ead2;
+    font-size:.74rem;font-weight:700;letter-spacing:.12em;padding:6px 11px;border-radius:999px;
+    border:1px solid rgba(212,171,99,.5);box-shadow:0 6px 16px rgba(11,28,43,.25);pointer-events:none;
+  }
+  .video-frame figcaption{margin-top:22px;font-size:.85rem;color:var(--muted);text-align:center}
+  .create-body p{margin:0 0 18px;color:var(--ink-soft);font-size:1.04rem;max-width:62ch}
+  .create-body p strong{color:var(--ink)}
+  .create-facts{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 20px}
+  .create-fact{background:var(--navy);color:#f2e8d2;border-radius:10px;padding:10px 16px;font-size:.88rem;font-weight:600}
+  .create-fact b{font-family:var(--serif);font-size:1.05rem;margin-right:6px;color:var(--sand-bright)}
+  @media (max-width:900px){
+    .create-grid{grid-template-columns:1fr;gap:36px}
+    .video-frame{max-width:330px;width:100%;margin:0 auto}
+    .video-frame::before{inset:12px -8px -8px 12px}
+  }
+
+  /* Pixel stage (AI Creations) */
+  .pixel-wrap{margin-top:60px}
+  .pixel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+  .pixel-head .ph-text{max-width:640px}
+  .px-toggle{flex:none;font-size:.85rem;font-weight:700;padding:8px 16px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+  .pixel-wrap.closed .pixel-stage,.pixel-wrap.closed .px-dots,.pixel-wrap.closed .px-controls{display:none}
+  .pixel-head h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;margin:0 0 8px;color:var(--ink)}
+  .pixel-head p{margin:0;color:var(--ink-soft)}
+  .pixel-stage{position:relative;height:420px;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;background:linear-gradient(180deg,var(--bg-soft),var(--card) 72%);touch-action:manipulation}
+  .px-floor{position:absolute;left:0;right:0;bottom:0;height:52px;background:repeating-linear-gradient(90deg,rgba(185,141,79,.16) 0 28px,rgba(185,141,79,.30) 28px 56px);border-top:1px solid var(--line)}
+  .px-mini{position:absolute;left:30%;translate:-50% 0;bottom:44px;height:270px;width:auto;max-width:none;cursor:pointer;image-rendering:pixelated;user-select:none;-webkit-user-select:none;transition:transform .18s;z-index:2}
+  .px-mini.work{height:auto;width:235px;left:5%;translate:0 0}
+  .px-mini:active{transform:scale(.96)}
+  .px-mini.jump{animation:pxjump .45s}
+  @keyframes pxjump{0%{transform:translateY(0)}35%{transform:translateY(-26px)}70%{transform:translateY(3px)}100%{transform:translateY(0)}}
+  .px-mini.bob{animation:pxbob 1.1s infinite ease-in-out}
+  @keyframes pxbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .px-cat{position:absolute;right:6%;bottom:40px;width:150px;max-width:none;cursor:pointer;image-rendering:pixelated;user-select:none;-webkit-user-select:none;transition:transform .15s;z-index:2}
+  .px-cat.bounce{animation:pxcb .5s}
+  @keyframes pxcb{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-20px) scale(1.05)}60%{transform:translateY(2px) scale(.97)}100%{transform:translateY(0)}}
+  .px-bubble{position:absolute;max-width:210px;background:var(--card);color:var(--ink);border:2px solid var(--sand);border-radius:12px;padding:7px 12px;font-size:.92rem;font-weight:700;line-height:1.4;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .2s,transform .2s;pointer-events:none;z-index:5;box-shadow:0 8px 20px rgba(21,38,53,.12)}
+  .px-bubble.show{opacity:1;transform:none}
+  #px-mini-bubble{left:30%;translate:-50% 0;top:9%}
+  #px-mini-bubble.work{left:150px}
+  #px-cat-bubble{right:4%;top:12%}
+  .px-fx{position:absolute;font-size:20px;pointer-events:none;animation:pxrise 1.1s forwards;z-index:6}
+  .px-bub{position:absolute;border:2px solid #7fd4e8;border-radius:50%;background:rgba(180,235,250,.45);pointer-events:none;animation:pxrise 1.6s forwards;z-index:6}
+  @keyframes pxrise{to{transform:translateY(-70px);opacity:0}}
+  .px-dots{display:flex;gap:7px;justify-content:center;margin-top:14px}
+  .px-dot{width:9px;height:9px;border-radius:50%;border:2px solid var(--sand);background:transparent}
+  .px-dot.on{background:var(--sand)}
+  .px-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:14px}
+  .px-outfits{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .px-controls button{font-size:.92rem;font-weight:700;padding:9px 16px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+  .px-controls button.on{background:var(--navy);color:#f5ead2;border-color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .px-controls button.on{background:var(--sand);color:#14232f;border-color:var(--sand)} }
+  @media (max-width:640px){
+    .pixel-wrap{margin-top:44px}
+    .pixel-stage{height:330px}
+    .px-mini{height:205px;bottom:42px}
+    .px-mini.work{width:185px}
+    #px-mini-bubble.work{left:112px}
+    .px-cat{width:108px;right:4%}
+    .px-bubble{max-width:150px;font-size:.85rem}
+    #px-cat-bubble{top:7%}
+  }
+
+  /* Life / gallery: dark section */
+  #life{background:var(--dark-bg);color:var(--dark-ink)}
+  #life .sec-head p{color:var(--dark-muted)}
+  #life h2{color:#f6efdd}
+  .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+  .g-item{position:relative;border-radius:var(--radius);overflow:hidden;margin:0;background:var(--dark-card)}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .g-item:hover img{transform:scale(1.03)}
+  .g-item figcaption{
+    position:absolute;inset:auto 0 0 0;padding:38px 18px 14px;color:#f4eedd;font-size:.88rem;font-weight:600;
+    background:linear-gradient(180deg,transparent,rgba(6,17,27,.82));letter-spacing:.02em;
+  }
+  .g-item figcaption small{display:block;font-weight:500;color:#c8d4da;font-size:.78rem;margin-top:2px}
+  .g-a{grid-column:span 7;height:380px}
+  .g-b{grid-column:span 5;height:380px}
+  .g-c{grid-column:span 5;height:340px}
+  .g-d{grid-column:span 7;height:340px}
+  .g-e{grid-column:span 4;height:460px}
+  .g-f{grid-column:span 4;height:460px}
+  .g-g{grid-column:span 4;height:460px}
+  .life-video{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:center;margin-top:44px;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:30px;background:rgba(255,255,255,.03)}
+  .life-video .video-shell{max-width:280px}
+  .life-video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#06111c}
+  .life-video h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin:0 0 10px;color:#f5ead2}
+  .life-video p{margin:0 0 16px;color:var(--dark-muted);font-size:1rem;max-width:56ch}
+  .life-video .video-badge{top:-13px;left:16px}
+  @media (max-width:820px){
+    .life-video{grid-template-columns:1fr;gap:28px;padding:24px}
+    .life-video .video-shell{margin:0 auto;width:100%}
+  }
+  .life-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .life-note{border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:22px;background:rgba(255,255,255,.03)}
+  .life-note h3{font-family:var(--serif);font-size:1.12rem;font-weight:600;margin:0 0 8px;color:#f5ead2}
+  .life-note p{margin:0;color:var(--dark-muted);font-size:.94rem}
+  @media (max-width:820px){
+    .gallery{grid-template-columns:1fr}
+    .g-a,.g-b,.g-c,.g-d,.g-e,.g-f,.g-g{grid-column:span 1;height:300px}
+    .g-e,.g-f{height:420px}
+    .g-g{height:460px}
+    .life-notes{grid-template-columns:1fr}
+  }
+
+  /* Contact */
+  .contact-card{
+    background:var(--navy);border-radius:20px;padding:56px 48px;color:#e9eef0;text-align:center;position:relative;overflow:hidden;
+  }
+  .contact-card::after{
+    content:"";position:absolute;inset:auto -70px -110px auto;width:300px;height:300px;border-radius:50%;
+    border:1px solid rgba(212,171,99,.35);
+  }
+  .contact-card::before{
+    content:"";position:absolute;inset:-110px auto auto -70px;width:300px;height:300px;border-radius:50%;
+    border:1px solid rgba(212,171,99,.22);
+  }
+  .contact-card h2{color:#f6efdd;margin-bottom:10px}
+  .contact-card p{color:#c6d3dc;max-width:56ch;margin:0 auto 30px}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:relative;z-index:1}
+  .btn-sand{background:var(--sand-bright);color:#1c2c3a}
+  .btn-outline{background:transparent;color:#f2e8d2;border-color:rgba(242,232,210,.4)}
+  .contact-meta{margin-top:30px;font-size:.9rem;color:#9db2c0;position:relative;z-index:1}
+  .contact-meta b{color:#e9eef0}
+  .copied-note{min-height:1.4em;font-size:.85rem;color:var(--sand-bright);margin-top:14px;position:relative;z-index:1}
+  @media (max-width:640px){ .contact-card{padding:42px 24px} }
+
+  footer{padding:34px 0 44px;color:var(--muted);font-size:.88rem}
+  .foot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;border-top:1px solid var(--line-soft);padding-top:24px}
+  footer a{color:var(--ink-soft);font-weight:600;text-decoration:none}
+  footer a:hover{color:var(--sand)}
+
+  /* Reveal: content is visible by default; the animation is an enhancement
+     applied only when the element scrolls into view. */
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .reveal{opacity:1}
+  .reveal.in{animation:rise .8s cubic-bezier(.22,.8,.3,1) both}
+  @media (prefers-reduced-motion: reduce){ .reveal.in{animation:none} }
+
+  /* ===== FX Layer ===== */
+  html,body{overflow-x:clip}
+  #progress-bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--sand),var(--sand-bright),var(--navy-2));z-index:200;pointer-events:none}
+  #ambient-glow{position:fixed;width:640px;height:640px;border-radius:50%;pointer-events:none;z-index:0;left:0;top:0;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(212,171,99,.16) 0%,rgba(185,141,79,.08) 35%,transparent 68%);opacity:0;transition:opacity .6s ease;will-change:transform}
+  @media (prefers-color-scheme: dark){ #ambient-glow{background:radial-gradient(circle,rgba(212,171,99,.14) 0%,rgba(18,48,74,.18) 38%,transparent 68%)} }
+  body.has-glow #ambient-glow{opacity:1}
+  main,footer,header.site{position:relative;z-index:1}
+  header.site{z-index:60}
+  /* Custom cursor */
+  #cursor-dot,#cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%);will-change:transform,left,top;display:none}
+  #cursor-dot{width:7px;height:7px;background:var(--sand)}
+  #cursor-ring{width:36px;height:36px;border:1.5px solid rgba(185,141,79,.75);transition:width .22s ease,height .22s ease,border-color .22s ease,background .22s ease}
+  #cursor-ring.is-hover{width:56px;height:56px;background:rgba(212,171,99,.10);border-color:var(--sand-bright)}
+  body.has-cursor #cursor-dot,body.has-cursor #cursor-ring{display:block}
+  body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}
+  @media (pointer:coarse){ #cursor-dot,#cursor-ring,#ambient-glow{display:none!important} body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:auto} }
+  /* Animated gradient headline */
+  @keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  h1{background:linear-gradient(100deg,var(--navy) 0%,var(--navy-2) 28%,var(--sand) 52%,var(--sand-bright) 62%,var(--navy) 88%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:gradShift 9s ease infinite}
+  @media (prefers-color-scheme: dark){ h1{background:linear-gradient(100deg,#eef2f0 0%,#d4ab63 38%,#f5ead2 55%,#b98d4f 72%,#eef2f0 95%);background-size:220% auto;-webkit-background-clip:text;background-clip:text} }
+  @media (prefers-reduced-motion: reduce){ h1{animation:none} }
+  /* Hero parallax helpers */
+  .hero{overflow:hidden}
+  .hero-text-layer,.hero-photo{will-change:transform}
+  /* Magnetic + tilt base */
+  .btn{will-change:transform}
+  .tilt{transform-style:preserve-3d;will-change:transform;position:relative}
+  .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .3s ease;z-index:2}
+  .tilt:hover::after{opacity:1}
+  .g-item.tilt::after{z-index:3}
+  /* Marquee */
+  .marquee{overflow:hidden;background:var(--navy);color:#f2e8d2;padding:14px 0;border-top:1px solid rgba(212,171,99,.25);border-bottom:1px solid rgba(212,171,99,.25);position:relative;z-index:1}
+  .marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite;gap:0;will-change:transform}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{font-family:var(--serif);font-size:1.02rem;letter-spacing:.06em;white-space:nowrap;padding:0 18px;display:inline-flex;align-items:center;gap:36px}
+  .marquee-track i{font-style:normal;color:var(--sand-bright);font-size:.7rem}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){ .marquee-track{animation:none} }
+  /* Nav active */
+  nav.links a.active{color:var(--ink);background:var(--chip);box-shadow:inset 0 -2px 0 var(--sand)}
+  /* Lightbox */
+  #lightbox{position:fixed;inset:0;background:rgba(6,15,24,.96);z-index:1000;display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:min(92vw,980px);max-height:76vh;object-fit:contain;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  #lb-caption{color:#f4eedd;text-align:center;margin-top:18px;font-weight:600;max-width:640px;line-height:1.5}
+  #lb-caption small{display:block;color:#9db2c0;font-weight:500;margin-top:4px}
+  .lb-btn{position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;min-height:48px}
+  .lb-btn:hover{background:rgba(212,171,99,.25)}
+  #lb-close{top:18px;right:18px}
+  #lb-prev{left:14px;top:50%;transform:translateY(-50%)}
+  #lb-next{right:14px;top:50%;transform:translateY(-50%)}
+  #lb-counter{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#9db2c0;font-size:.85rem;letter-spacing:.08em}
+  .g-item{cursor:pointer}
+  @media (max-width:640px){ #lb-prev{left:6px} #lb-next{right:6px} .lb-btn{width:42px;height:42px} }
+
+  /* ===== Gesture Layer ===== */
+  .hero{position:relative;isolation:isolate}
+  #particles-hero{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.9}
+  .hero .wrap{position:relative;z-index:3}
+  .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;filter:saturate(.9)}
+  .hero-bg img.active{opacity:.09}
+  @media (prefers-color-scheme:dark){.hero-bg img.active{opacity:.13}}
+  .hero-bg::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,color-mix(in srgb, var(--bg) 66%, transparent),transparent 64%)}
+  .hero-bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent, var(--bg) 92%)}
+  .hero-dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;z-index:4}
+  .hero-dots button{width:28px;height:28px;min-height:28px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+  .hero-dots button i{display:block;width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.5;transition:.3s}
+  .hero-dots button[aria-current="true"] i{background:var(--sand);opacity:1;transform:scale(1.35);box-shadow:0 0 0 4px rgba(185,141,79,.18)}
+  /* Floating chips stay in the hero's empty corners only, clear of the
+     headline, body copy, stats and photo caption. On narrower screens
+     they are hidden entirely so they can never cover text. */
+  .float-chip{position:absolute;z-index:2;padding:8px 13px;border-radius:999px;background:color-mix(in srgb, var(--card) 88%, transparent);backdrop-filter:blur(8px);border:1px solid var(--line);font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--ink-soft);box-shadow:0 10px 24px rgba(21,38,53,.12);pointer-events:none;white-space:nowrap;will-change:transform}
+  .float-chip b{color:var(--sand)}
+  .fc1{top:84px;right:20px}.fc2{display:none}.fc3{display:none}.fc4{top:84px;left:20px;right:auto;bottom:auto}
+  @media(max-width:1100px){.float-chip{display:none}}
+  #particles-life{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55;z-index:0}
+  #life{position:relative;overflow:hidden}#life .wrap{position:relative;z-index:1}
+  #trail-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9990}
+  #gesture-hint{position:fixed;right:16px;left:auto;bottom:calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));transform:translateY(16px);z-index:1200;background:rgba(11,28,43,.88);color:#f5ead2;border:1px solid rgba(212,171,99,.45);backdrop-filter:blur(10px);padding:10px 15px;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.03em;display:flex;gap:8px;align-items:center;opacity:0;pointer-events:none;transition:opacity .6s ease,transform .6s ease;box-shadow:0 16px 36px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center}
+  #gesture-hint.show{opacity:1;transform:translateY(0)}
+  #gesture-hint .gh-icon{font-size:1.05rem;animation:ghSwipe 1.8s ease-in-out infinite;display:inline-block}
+  @keyframes ghSwipe{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+  @media(prefers-reduced-motion:reduce){#gesture-hint .gh-icon{animation:none}}
+  /* Journey strip */
+  .journey{background:var(--dark-bg);color:var(--dark-ink);padding:0 0 54px;overflow:hidden}
+  .journey-head{max-width:1120px;margin:0 auto;padding:0 24px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .journey-head h3{font-family:var(--serif);font-size:1.25rem;margin:0;color:#f6efdd}
+  .journey-head span{font-size:.82rem;color:var(--dark-muted);font-weight:600}
+  .journey-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+  .journey-viewport::-webkit-scrollbar{display:none}
+  .journey-viewport.dragging{cursor:grabbing;scroll-snap-type:none}
+  .journey-track{display:flex;gap:16px;padding:4px 24px 10px;width:max-content}
+  .j-card{scroll-snap-align:start;width:min(72vw,340px);flex:none;border-radius:14px;overflow:hidden;position:relative;background:var(--dark-card);user-select:none}
+  .j-card img{width:100%;height:220px;object-fit:cover;pointer-events:none}
+  .j-card .j-visual{height:220px;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--navy-2),var(--navy) 55%,#1d3d57);position:relative;overflow:hidden}
+  .j-card .j-visual::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;border:1px solid rgba(212,171,99,.30);right:-70px;bottom:-90px}
+  .j-card .j-visual span{font-family:"Noto Serif TC","Noto Serif SC",var(--serif);font-size:5rem;line-height:1;color:rgba(212,171,99,.55)}
+  .j-card figcaption{padding:13px 15px;font-weight:700;font-size:.92rem}
+  .j-card figcaption small{display:block;font-weight:500;color:var(--dark-muted);margin-top:2px}
+  /* Ripple */
+  .has-ripple{position:relative;overflow:hidden}
+  .press-ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(212,171,99,.55) 0%,rgba(212,171,99,.18) 45%,transparent 70%);transform:translate(-50%,-50%) scale(0);z-index:5;animation:rippleGrow 1.1s ease-out forwards}
+  @keyframes rippleGrow{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  /* Lightbox zoom */
+  #lightbox img{will-change:transform;touch-action:none}
+  #lb-zoom-hint{position:absolute;top:20px;left:50%;transform:translateX(-50%);color:#9db2c0;font-size:.78rem;letter-spacing:.05em;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:6px 11px;border-radius:999px}
+  .hero{touch-action:pan-y}
+  .hero-grid{will-change:transform}
+  /* Language-aware nameplate: Chinese name in Noto Serif TC */
+  .hero-name-sub{display:none;margin:2px 0 0;font-size:.82rem;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--muted)}
+  body.lang-zh .hero-name-sub,body.lang-sc .hero-name-sub{display:block}
+  body.lang-zh h1{font-family:"Noto Serif TC","Playfair Display",serif;font-weight:700;letter-spacing:.14em;line-height:1.15}
+  body.lang-zh .brand{font-family:"Noto Serif TC",serif;font-weight:700;letter-spacing:.16em;font-size:1.12rem}
+  body.lang-zh .about-photo figcaption{font-family:"Noto Serif TC",serif;font-weight:600;letter-spacing:.22em;font-size:1rem;font-style:normal}
+  body.lang-zh .foot-name{font-family:"Noto Serif TC",serif;font-weight:600;letter-spacing:.14em}
+  body.lang-sc h1{font-family:"Noto Serif SC","Noto Serif TC","Playfair Display",serif;font-weight:700;letter-spacing:.14em;line-height:1.15}
+  body.lang-sc .brand{font-family:"Noto Serif SC","Noto Serif TC",serif;font-weight:700;letter-spacing:.16em;font-size:1.12rem}
+  body.lang-sc .about-photo figcaption{font-family:"Noto Serif SC","Noto Serif TC",serif;font-weight:600;letter-spacing:.22em;font-size:1rem;font-style:normal}
+  body.lang-sc .foot-name{font-family:"Noto Serif SC",serif;font-weight:600;letter-spacing:.14em}
+
+</style>
+</head>
+<body>
+<div id="progress-bar" aria-hidden="true"></div>
+<div id="ambient-glow" aria-hidden="true"></div>
+<div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" data-en="Miao Sui Man" data-zh="繆瑞敏" data-sc="缪瑞敏">Miao Sui Man</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about" data-en="About" data-zh="關於我" data-sc="关于我">About</a>
+      <a href="#experience" data-en="Experience" data-zh="經歷" data-sc="经历">Experience</a>
+      <a href="#education" data-en="Education" data-zh="教育" data-sc="教育">Education</a>
+      <a href="#skills" data-en="Skills" data-zh="語言與技能" data-sc="语言与技能">Skills</a>
+      <a href="#creations" data-en="AI Creations" data-zh="AI 創作" data-sc="AI 创作">AI Creations</a>
+      <a href="#life" data-en="Life" data-zh="生活" data-sc="生活">Life</a>
+      <a href="#contact" data-en="Contact" data-zh="聯絡" data-sc="联络">Contact</a>
+    </nav>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button type="button" id="btn-en" aria-pressed="true">EN</button>
+      <button type="button" id="btn-zh" aria-pressed="false">繁體中文</button>
+      <button type="button" id="btn-sc" aria-pressed="false">简体中文</button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Sections">
+    <a href="#about" data-en="About" data-zh="關於我" data-sc="关于我">About</a>
+    <a href="#experience" data-en="Experience" data-zh="經歷" data-sc="经历">Experience</a>
+    <a href="#education" data-en="Education" data-zh="教育" data-sc="教育">Education</a>
+    <a href="#skills" data-en="Skills" data-zh="語言與技能" data-sc="语言与技能">Skills</a>
+    <a href="#creations" data-en="AI Creations" data-zh="AI 創作" data-sc="AI 创作">AI Creations</a>
+    <a href="#life" data-en="Life" data-zh="生活" data-sc="生活">Life</a>
+    <a href="#contact" data-en="Contact" data-zh="聯絡" data-sc="联络">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <div class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img class="active" src="assets/cafe.jpg" alt="" />
+      <img src="assets/egypt.jpg" alt="" />
+      <img src="assets/night-bridge.jpg" alt="" />
+    </div>
+    <canvas id="particles-hero" aria-hidden="true"></canvas>
+    <span class="float-chip fc1" data-depth="26">EN · 粵 · 普 <b>◆</b></span>
+    <span class="float-chip fc2" data-depth="14">IELTS <b>7.0</b></span>
+    <span class="float-chip fc3" data-depth="20">AI Translation <b>✦</b></span>
+    <span class="float-chip fc4" data-depth="34"><b>100+</b> Cases · 0 Complaints</span>
+    <div class="hero-dots" role="group" aria-label="Hero photos">
+      <button type="button" aria-current="true" aria-label="Café break"><i></i></button>
+      <button type="button" aria-current="false" aria-label="Giza, Egypt"><i></i></button>
+      <button type="button" aria-current="false" aria-label="Night by the water"><i></i></button>
+    </div>
+    <div class="wrap hero-grid">
+      <div class="hero-text-layer">
+        <span class="hero-kicker" data-en="Hong Kong · Guangzhou · Beijing" data-zh="香港 · 廣州 · 北京" data-sc="香港 · 广州 · 北京">Hong Kong · Guangzhou · Beijing</span>
+        <h1 data-en="Miao Sui Man" data-zh="繆瑞敏" data-sc="缪瑞敏">Miao Sui Man</h1>
+        <p class="hero-name-sub" aria-hidden="true">Miao Sui Man</p>
+        <p class="hero-role" data-en="Interpreter &amp; translation researcher, bridging languages and cultures." data-zh="口譯員與翻譯研究者，連結語言與文化。" data-sc="口译员与翻译研究者，连结语言与文化。">Interpreter &amp; translation researcher, bridging languages and cultures.</p>
+        <p class="hero-sub" data-en="Master's student in English Translation at Jinan University. In 2026 I interpreted for Guangzhou's foreign affairs office, handling real-time emergency calls where accuracy was not optional." data-zh="暨南大學英語筆譯碩士在讀。2026 年曾任廣州市委外事辦英語口譯員，在不容有失的緊急現場做即時傳譯。" data-sc="暨南大学英语笔译硕士在读。2026 年曾任广州市委外事办英语口译员，在不容有失的紧急现场做即时传译。">Master's student in English Translation at Jinan University. In 2026 I interpreted for Guangzhou's foreign affairs office, handling real-time emergency calls where accuracy was not optional.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact" data-en="Get in touch" data-zh="聯絡我" data-sc="联络我">Get in touch</a>
+          <a class="btn btn-ghost" href="#creations" data-en="See creations →" data-zh="看創作 →" data-sc="看创作 →">See creations →</a>
+          <a class="btn btn-ghost" href="#life" data-en="See travels →" data-zh="看旅遊 →" data-sc="看旅游 →">See travels →</a>
+          <a class="btn btn-ghost" href="#experience" data-en="View experience" data-zh="查看經歷" data-sc="查看经历">View experience</a>
+        </div>
+        <div class="hero-stats">
+          <div><b class="counter" data-count="100" data-suffix="+">100+</b><span data-en="cases interpreted" data-zh="口譯個案" data-sc="口译个案">cases interpreted</span></div>
+          <div><b class="counter" data-count="0" data-suffix="">0</b><span data-en="complaints or errors" data-zh="投訴或錯誤" data-sc="投诉或错误">complaints or errors</span></div>
+          <div><b class="counter" data-count="7" data-decimal="1" data-suffix="">7.0</b><span data-en="IELTS · English" data-zh="IELTS 英語成績" data-sc="IELTS 英语成绩">IELTS · English</span></div>
+          <div><b class="counter" data-count="5" data-suffix="">5</b><span data-en="languages in total" data-zh="語言總數" data-sc="语言总数">languages in total</span></div>
+        </div>
+      </div>
+      <figure class="hero-photo" style="margin:0">
+        <img src="assets/sydney.jpg" alt="Miao Sui Man in front of the Sydney Opera House at dusk" />
+        <figcaption data-en="Sydney Opera House, at dusk" data-zh="黃昏下的悉尼歌劇院" data-sc="黄昏下的悉尼歌剧院">Sydney Opera House, at dusk</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker" data-en="About" data-zh="關於我" data-sc="关于我">About</p>
+        <h2 data-en="Calm under pressure, precise with words" data-zh="臨場沉穩，用字精準" data-sc="临场沉稳，用字精准">Calm under pressure, precise with words</h2>
+      </div>
+      <div class="about-grid">
+        <figure class="about-photo reveal" style="margin:0">
+          <img src="assets/portrait.jpg" alt="Formal portrait of Miao Sui Man" />
+          <figcaption data-en="Miao Sui Man" data-zh="繆瑞敏" data-sc="缪瑞敏">Miao Sui Man</figcaption>
+        </figure>
+        <div class="about-body reveal">
+          <p data-en="I am a postgraduate translation student with hands-on experience across government foreign affairs, emergency interpreting, multilingual customer service and administrative coordination. My work sits at the point where language meets real life: a traveller in an emergency room, a caller on a hotline, a guest at an airport counter." data-zh="我是一名翻譯碩士研究生，具備政府外事、緊急口譯、多語種客戶服務與行政協調的實務經驗。我的工作正處於語言與現實交匯之處：急症室裡的旅客、熱線上的來電者、機場櫃檯前的客人。" data-sc="我是一名翻译硕士研究生，具备政府外事、紧急口译、多语种客户服务与行政协调的实务经验。我的工作正处于语言与现实交汇之处：急症室里的旅客、热线上的来电者、机场柜台前的客人。">I am a postgraduate translation student with hands-on experience across government foreign affairs, emergency interpreting, multilingual customer service and administrative coordination. My work sits at the point where language meets real life: a traveller in an emergency room, a caller on a hotline, a guest at an airport counter.</p>
+          <p data-en="Fluent in English, Cantonese and Mandarin, I am based across Hong Kong, Guangzhou and Beijing, and I am open to overseas assignments and business travel. My research explores how AI and large language models are reshaping translation, and where human judgement still matters most." data-zh="我能流利運用英語、粵語與普通話，往來於香港、廣州與北京，樂意接受海外任務與商務出差。我的研究聚焦於 AI 與大型語言模型如何重塑翻譯行業，以及人類判斷在哪些環節仍然不可替代。" data-sc="我能流利运用英语、粤语与普通话，往来于香港、广州与北京，乐意接受海外任务与商务出差。我的研究聚焦于 AI 与大型语言模型如何重塑翻译行业，以及人类判断在哪些环节仍然不可替代。">Fluent in English, Cantonese and Mandarin, I am based across Hong Kong, Guangzhou and Beijing, and I am open to overseas assignments and business travel. My research explores how AI and large language models are reshaping translation, and where human judgement still matters most.</p>
+          <div class="fact-list">
+            <div class="fact"><b data-en="Based in" data-zh="常駐" data-sc="常驻">Based in</b><span data-en="Hong Kong · Guangzhou · Beijing" data-zh="香港 · 廣州 · 北京" data-sc="香港 · 广州 · 北京">Hong Kong · Guangzhou · Beijing</span></div>
+            <div class="fact"><b data-en="Currently" data-zh="目前" data-sc="目前">Currently</b><span data-en="MA in English Translation, Jinan University (2025–2027)" data-zh="暨南大學英語筆譯碩士（2025–2027）" data-sc="暨南大学英语笔译硕士（2025–2027）">MA in English Translation, Jinan University (2025–2027)</span></div>
+            <div class="fact"><b data-en="Also" data-zh="同時" data-sc="同时">Also</b><span data-en="Moledao Ambassador Program, Cohort 1 (2026–2027)" data-zh="Moledao 大使計劃第一期（2026–2027）" data-sc="Moledao 大使计划第一期（2026–2027）">Moledao Ambassador Program, Cohort 1 (2026–2027)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker" data-en="Experience" data-zh="工作經歷" data-sc="工作经历">Experience</p>
+        <h2 data-en="Where I have worked" data-zh="我的經歷" data-sc="我的经历">Where I have worked</h2>
+        <p data-en="From emergency hotlines to luxury retail, every role has been about helping people understand each other." data-zh="從緊急熱線到高端零售，每一個崗位，本質上都是幫助人與人互相理解。" data-sc="从紧急热线到高端零售，每一个岗位，本质上都是帮助人与人互相理解。">From emergency hotlines to luxury retail, every role has been about helping people understand each other.</p>
+      </div>
+      <div class="timeline">
+
+        <article class="t-item reveal">
+          <div class="t-meta">
+            <span class="t-date" data-en="17 Dec 2026 – 3 Jan 2027" data-zh="2026 年 12 月 17 日 – 2027 年 1 月 3 日" data-sc="2026 年 12 月 17 日 – 2027 年 1 月 3 日">17 Dec 2026 – 3 Jan 2027</span>
+            <span class="t-now" data-en="Starting soon" data-zh="即將開始" data-sc="即将开始">Starting soon</span>
+          </div>
+          <h3 data-en="Promoter" data-zh="推廣員" data-sc="推广员">Promoter</h3>
+          <p class="t-org" data-en="Hong Kong Airport Authority, via Adecco" data-zh="香港機場管理局（經 Adecco 派駐）" data-sc="香港机场管理局（经 Adecco 派驻）">Hong Kong Airport Authority, via Adecco</p>
+          <p class="desc" data-en="A short-term Airport Authority assignment at Hong Kong International Airport over the winter peak, welcoming and assisting international travellers in English, Cantonese and Mandarin." data-zh="香港國際機場的短期機管局項目，於冬季高峰期以英語、粵語與普通話三語迎接並協助國際旅客。" data-sc="香港国际机场的短期机管局项目，于冬季高峰期以英语、粤语与普通话三语迎接并协助国际旅客。">A short-term Airport Authority assignment at Hong Kong International Airport over the winter peak, welcoming and assisting international travellers in English, Cantonese and Mandarin.</p>
+          <div class="t-tags">
+            <span class="tag" data-en="Trilingual service" data-zh="三語服務" data-sc="三语服务">Trilingual service</span>
+            <span class="tag" data-en="Traveller assistance" data-zh="旅客協助" data-sc="旅客协助">Traveller assistance</span>
+            <span class="tag" data-en="Hong Kong International Airport" data-zh="香港國際機場" data-sc="香港国际机场">Hong Kong International Airport</span>
+          </div>
+        </article>
+
+        <article class="t-item reveal">
+          <div class="t-meta">
+            <span class="t-date" data-en="May – Jul 2026" data-zh="2026 年 5 月 – 7 月" data-sc="2026 年 5 月 – 7 月">May – Jul 2026</span>
+          </div>
+          <h3 data-en="English Interpreter (Intern)" data-zh="英語口譯員（實習）" data-sc="英语口译员（实习）">English Interpreter (Intern)</h3>
+          <p class="t-org" data-en="Foreign Affairs Office of the CPC Guangzhou Municipal Committee" data-zh="中共廣州市委外事工作委員會辦公室" data-sc="中共广州市委外事工作委员会办公室">Foreign Affairs Office of the CPC Guangzhou Municipal Committee</p>
+          <div class="metric-row">
+            <span class="metric"><b>100+</b><span data-en="emergency and foreign-related cases" data-zh="緊急及涉外個案" data-sc="紧急及涉外个案">emergency and foreign-related cases</span></span>
+            <span class="metric"><b>0</b><span data-en="complaints or errors" data-zh="投訴或錯誤" data-sc="投诉或错误">complaints or errors</span></span>
+          </div>
+          <p class="desc" data-en="Provided real-time three-way telephone interpreting through Guangzhou's multilingual public service platform, working alongside the 12345 government hotline and emergency services 110, 119 and 120. Cases spanned medical emergencies, public safety, airport assistance and invitation letters, each one demanding speed, accuracy and a steady voice." data-zh="透過廣州多語種公共服務平台進行即時三方電話傳譯，與 12345 政務熱線及 110、119、120 緊急服務協同工作。個案涵蓋醫療急救、公共安全、機場協助與邀請函等範疇，每一個都要求速度、準確與沉穩的聲線。" data-sc="透过广州多语种公共服务平台进行即时三方电话传译，与 12345 政务热线及 110、119、120 紧急服务协同工作。个案涵盖医疗急救、公共安全、机场协助与邀请函等范畴，每一个都要求速度、准确与沉稳的声线。">Provided real-time three-way telephone interpreting through Guangzhou's multilingual public service platform, working alongside the 12345 government hotline and emergency services 110, 119 and 120. Cases spanned medical emergencies, public safety, airport assistance and invitation letters, each one demanding speed, accuracy and a steady voice.</p>
+          <div class="t-tags">
+            <span class="tag" data-en="Emergency interpreting" data-zh="緊急口譯" data-sc="紧急口译">Emergency interpreting</span>
+            <span class="tag" data-en="Three-way calls" data-zh="三方通話傳譯" data-sc="三方通话传译">Three-way calls</span>
+            <span class="tag" data-en="Public services" data-zh="公共服務" data-sc="公共服务">Public services</span>
+          </div>
+        </article>
+
+        <article class="t-item reveal">
+          <div class="t-meta"><span class="t-date" data-en="Nov 2024 – May 2025" data-zh="2024 年 11 月 – 2025 年 5 月" data-sc="2024 年 11 月 – 2025 年 5 月">Nov 2024 – May 2025</span></div>
+          <h3 data-en="Sales Associate" data-zh="銷售助理" data-sc="销售助理">Sales Associate</h3>
+          <p class="t-org" data-en="The Peninsula Boutique, Hong Kong International Airport" data-zh="半島精品店 · 香港國際機場" data-sc="半岛精品店 · 香港国际机场">The Peninsula Boutique, Hong Kong International Airport</p>
+          <p class="desc" data-en="Trilingual service in English, Cantonese and Mandarin for international travellers at one of Hong Kong's most recognisable luxury brands. Handled peak-traffic reception, consistently met sales targets, and supported stock management and merchandising in a fast-moving airport environment." data-zh="以英語、粵語與普通話三語服務國際旅客，任職於香港最具代表性的奢侈品牌之一。應對高峰人流接待，穩定達成銷售目標，並在節奏快速的機場環境中支援庫存管理與商品陳列。" data-sc="以英语、粤语与普通话三语服务国际旅客，任职于香港最具代表性的奢侈品牌之一。应对高峰人流接待，稳定达成销售目标，并在节奏快速的机场环境中支援库存管理与商品陈列。">Trilingual service in English, Cantonese and Mandarin for international travellers at one of Hong Kong's most recognisable luxury brands. Handled peak-traffic reception, consistently met sales targets, and supported stock management and merchandising in a fast-moving airport environment.</p>
+          <div class="t-tags">
+            <span class="tag" data-en="Trilingual service" data-zh="三語服務" data-sc="三语服务">Trilingual service</span>
+            <span class="tag" data-en="Luxury retail" data-zh="高端零售" data-sc="高端零售">Luxury retail</span>
+            <span class="tag" data-en="Customer experience" data-zh="顧客體驗" data-sc="顾客体验">Customer experience</span>
+          </div>
+        </article>
+
+        <article class="t-item reveal">
+          <div class="t-meta"><span class="t-date" data-en="Sep 2020 – Jun 2023" data-zh="2020 年 9 月 – 2023 年 6 月" data-sc="2020 年 9 月 – 2023 年 6 月">Sep 2020 – Jun 2023</span></div>
+          <h3 data-en="Administrative Assistant" data-zh="行政助理" data-sc="行政助理">Administrative Assistant</h3>
+          <p class="t-org" data-en="School of English, Beijing Language and Culture University" data-zh="北京語言大學英語學院" data-sc="北京语言大学英语学院">School of English, Beijing Language and Culture University</p>
+          <p class="desc" data-en="Three years supporting the daily operations of a university English school, coordinating schedules, documents and communications between faculty, students and administration." data-zh="三年間支援大學英語學院的日常運作，協調日程、文件，以及教師、學生與行政部門之間的溝通。" data-sc="三年间支援大学英语学院的日常运作，协调日程、文件，以及教师、学生与行政部门之间的沟通。">Three years supporting the daily operations of a university English school, coordinating schedules, documents and communications between faculty, students and administration.</p>
+          <div class="t-tags">
+            <span class="tag" data-en="Coordination" data-zh="統籌協調" data-sc="统筹协调">Coordination</span>
+            <span class="tag" data-en="Documentation" data-zh="文件處理" data-sc="文件处理">Documentation</span>
+          </div>
+        </article>
+
+        <article class="t-item reveal">
+          <div class="t-meta"><span class="t-date" data-en="Nov 2020 – Jan 2021" data-zh="2020 年 11 月 – 2021 年 1 月" data-sc="2020 年 11 月 – 2021 年 1 月">Nov 2020 – Jan 2021</span></div>
+          <h3 data-en="Data Entry Assistant" data-zh="數據錄入助理" data-sc="数据录入助理">Data Entry Assistant</h3>
+          <p class="t-org" data-en="Beijing Aishu Intelligence Technology" data-zh="北京愛數智慧科技有限公司" data-sc="北京爱数智慧科技有限公司">Beijing Aishu Intelligence Technology</p>
+          <p class="desc" data-en="Speech transcription and Simplified-to-Traditional Chinese conversion delivered at 100% accuracy, alongside building semantic reference tables for language data projects." data-zh="負責語音轉寫與簡體至繁體中文轉換，準確率達 100%，並參與語言數據項目的語義對照表建構。" data-sc="负责语音转写与简体至繁体中文转换，准确率达 100%，并参与语言数据项目的语义对照表建构。">Speech transcription and Simplified-to-Traditional Chinese conversion delivered at 100% accuracy, alongside building semantic reference tables for language data projects.</p>
+          <div class="t-tags">
+            <span class="tag" data-en="Transcription" data-zh="語音轉寫" data-sc="语音转写">Transcription</span>
+            <span class="tag" data-en="100% accuracy" data-zh="100% 準確率" data-sc="100% 准确率">100% accuracy</span>
+            <span class="tag" data-en="Language data" data-zh="語言數據" data-sc="语言数据">Language data</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker" data-en="Education &amp; Research" data-zh="教育與研究" data-sc="教育与研究">Education &amp; Research</p>
+        <h2 data-en="Trained in language, researching its future" data-zh="以語言為業，研究它的未來" data-sc="以语言为业，研究它的未来">Trained in language, researching its future</h2>
+      </div>
+      <div class="edu-grid">
+        <article class="edu-card reveal">
+          <span class="t-date" data-en="Sep 2025 – Jun 2027 (expected)" data-zh="2025 年 9 月 – 2027 年 6 月（預計）" data-sc="2025 年 9 月 – 2027 年 6 月（预计）">Sep 2025 – Jun 2027 (expected)</span>
+          <h3 data-en="Master's in English Translation" data-zh="英語筆譯碩士" data-sc="英语笔译硕士">Master's in English Translation</h3>
+          <p class="school" data-en="Jinan University, Guangzhou" data-zh="暨南大學 · 廣州" data-sc="暨南大学 · 广州">Jinan University, Guangzhou</p>
+          <p data-en="Postgraduate study in translation with a research focus on AI-assisted translation, large language models and cross-cultural communication." data-zh="翻譯碩士課程，研究聚焦於 AI 輔助翻譯、大型語言模型與跨文化傳播。" data-sc="翻译硕士课程，研究聚焦于 AI 辅助翻译、大型语言模型与跨文化传播。">Postgraduate study in translation with a research focus on AI-assisted translation, large language models and cross-cultural communication.</p>
+        </article>
+        <article class="edu-card reveal">
+          <span class="t-date" data-en="2019 – 2024" data-zh="2019 – 2024" data-sc="2019 – 2024">2019 – 2024</span>
+          <h3 data-en="BA in English" data-zh="英語學士" data-sc="英语学士">BA in English</h3>
+          <p class="school" data-en="Beijing Language and Culture University" data-zh="北京語言大學" data-sc="北京语言大学">Beijing Language and Culture University</p>
+          <p data-en="A language university through and through: English as the major, Japanese as the second foreign language, and four years immersed in how cultures talk to each other." data-zh="一所徹頭徹尾的語言大學，英語為主修、日語為第二外語，四年沉浸於不同文化如何彼此對話。" data-sc="一所彻头彻尾的语言大学，英语为主修、日语为第二外语，四年沉浸于不同文化如何彼此对话。">A language university through and through: English as the major, Japanese as the second foreign language, and four years immersed in how cultures talk to each other.</p>
+        </article>
+      </div>
+      <div class="research reveal">
+        <h3 data-en="Research focus" data-zh="研究方向" data-sc="研究方向">Research focus</h3>
+        <p data-en="How do large language models change what a translator does all day? My research examines AI-assisted translation workflows and cross-cultural translation, testing where machine output genuinely helps, where it quietly distorts meaning, and how professional translators can stay in charge of the final word." data-zh="大型語言模型如何改變譯者的日常工作？我的研究探討 AI 輔助翻譯流程與跨文化翻譯，檢驗機器產出在哪些環節真正有幫助、在哪些地方悄悄扭曲原意，以及專業譯者如何掌握最終定稿的話語權。" data-sc="大型语言模型如何改变译者的日常工作？我的研究探讨 AI 辅助翻译流程与跨文化翻译，检验机器产出在哪些环节真正有帮助、在哪些地方悄悄扭曲原意，以及专业译者如何掌握最终定稿的话语权。">How do large language models change what a translator does all day? My research examines AI-assisted translation workflows and cross-cultural translation, testing where machine output genuinely helps, where it quietly distorts meaning, and how professional translators can stay in charge of the final word.</p>
+        <div class="t-tags">
+          <span class="tag" data-en="AI-assisted translation" data-zh="AI 輔助翻譯" data-sc="AI 辅助翻译">AI-assisted translation</span>
+          <span class="tag" data-en="Large language models" data-zh="大型語言模型" data-sc="大型语言模型">Large language models</span>
+          <span class="tag" data-en="Cross-cultural translation" data-zh="跨文化翻譯" data-sc="跨文化翻译">Cross-cultural translation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LANGUAGES & SKILLS ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker" data-en="Languages &amp; Skills" data-zh="語言與技能" data-sc="语言与技能">Languages &amp; Skills</p>
+        <h2 data-en="Five languages, one toolkit" data-zh="五種語言，一套工具箱" data-sc="五种语言，一套工具箱">Five languages, one toolkit</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="reveal">
+          <div class="lang-row">
+            <div class="lang-top"><b data-en="English" data-zh="英語" data-sc="英语">English</b><span data-en="Professional · IELTS 7.0" data-zh="專業水平 · IELTS 7.0" data-sc="专业水平 · IELTS 7.0">Professional · IELTS 7.0</span></div>
+            <div class="bar"><i data-w="86"></i></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-top"><b data-en="Cantonese" data-zh="粵語" data-sc="粤语">Cantonese</b><span data-en="Fluent" data-zh="流利" data-sc="流利">Fluent</span></div>
+            <div class="bar"><i data-w="100"></i></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-top"><b data-en="Mandarin" data-zh="普通話" data-sc="普通话">Mandarin</b><span data-en="Fluent" data-zh="流利" data-sc="流利">Fluent</span></div>
+            <div class="bar"><i data-w="100"></i></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-top"><b data-en="Japanese" data-zh="日語" data-sc="日语">Japanese</b><span data-en="Beginner · second foreign language at BLCU" data-zh="入門 · 北語第二外語" data-sc="入门 · 北语第二外语">Beginner · second foreign language at BLCU</span></div>
+            <div class="bar"><i data-w="24"></i></div>
+          </div>
+          <div class="lang-row">
+            <div class="lang-top"><b data-en="Vietnamese" data-zh="越南語" data-sc="越南语">Vietnamese</b><span data-en="Beginner" data-zh="入門" data-sc="入门">Beginner</span></div>
+            <div class="bar"><i data-w="18"></i></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <p style="margin:0 0 18px;color:var(--ink-soft)" data-en="Alongside language work, I build and run digital workflows, from deploying AI agents to editing video and running international social media accounts." data-zh="語言工作之外，我亦熟悉數碼工作流程，從部署 AI 智能代理、剪輯影片，到運營國際社交媒體帳號。" data-sc="语言工作之外，我亦熟悉数码工作流程，从部署 AI 智能代理、剪辑影片，到运营国际社交媒体帐号。">Alongside language work, I build and run digital workflows, from deploying AI agents to editing video and running international social media accounts.</p>
+          <div class="chips">
+            <span class="chip hot" data-en="AI tools &amp; ChatGPT" data-zh="AI 工具與 ChatGPT" data-sc="AI 工具与 ChatGPT">AI tools &amp; ChatGPT</span>
+            <span class="chip hot" data-en="AI agent deployment" data-zh="AI 智能代理部署" data-sc="AI 智能代理部署">AI agent deployment</span>
+            <span class="chip" data-en="International social media operations" data-zh="國際社交媒體運營" data-sc="国际社交媒体运营">International social media operations</span>
+            <span class="chip" data-en="Video editing" data-zh="影片剪輯" data-sc="影片剪辑">Video editing</span>
+            <span class="chip" data-en="WeChat Official Account formatting" data-zh="微信公眾號排版" data-sc="微信公众号排版">WeChat Official Account formatting</span>
+            <span class="chip" data-en="Telephone interpreting" data-zh="電話傳譯" data-sc="电话传译">Telephone interpreting</span>
+            <span class="chip" data-en="Speech transcription" data-zh="語音轉寫" data-sc="语音转写">Speech transcription</span>
+            <span class="chip" data-en="Community ambassadorship" data-zh="社群大使" data-sc="社群大使">Community ambassadorship</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AI CREATIONS ============ -->
+  <section id="creations">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker" data-en="AI Creations" data-zh="AI 創作" data-sc="AI 创作">AI Creations</p>
+        <h2 data-en="Anh's Diving Log" data-zh="《阿安的潛水日誌》" data-sc="《阿安的潜水日志》">Anh's Diving Log</h2>
+        <p data-en="An original AI animation series: one small pixel diver, one country per episode, and the sea that connects them all." data-zh="原創 AI 動畫系列，一位小小的像素潛水員，每集一個國家，還有連結一切的大海。" data-sc="原创 AI 动画系列，一位小小的像素潜水员，每集一个国家，还有连结一切的大海。">An original AI animation series: one small pixel diver, one country per episode, and the sea that connects them all.</p>
+      </div>
+      <div class="create-grid">
+        <figure class="video-frame reveal">
+          <div class="video-shell">
+            <span class="video-badge">EP1 · 9:16</span>
+            <video class="vid-adaptive" data-hls="assets/hls/ep1/master.m3u8" data-mobile-src="assets/ep1-mobile.mp4" controls playsinline webkit-playsinline preload="metadata" poster="assets/ep1-cover.jpg" aria-label="Anh's Diving Log, Episode 1: Vietnam, Ha Long Bay">
+              <source src="assets/ep1-anh-diving-log.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <figcaption data-en="EP1: Vietnam · Ha Long Bay · 62 seconds" data-zh="EP1：越南 · 下龍灣 · 62 秒" data-sc="EP1：越南 · 下龙湾 · 62 秒">EP1: Vietnam · Ha Long Bay · 62 seconds</figcaption>
+        </figure>
+        <div class="create-body reveal">
+          <p data-en="Anh's Diving Log follows Anh, a pixel-art diver, on a musical journey beneath the surface. Each episode is built around one country's coastline: its scenery, its music and its marine life, weaving travel, ocean education and conservation into a single dive that rises and sinks with the beat." data-zh="《阿安的潛水日誌》的主角是像素潛水員阿安（Anh），跟隨音樂潛入海面之下。每一集以一個國家的海岸為主題：當地的風景、音樂與海洋生物，把旅行、海洋教育與保育編織成一次隨節拍升降的潛水旅程。" data-sc="《阿安的潜水日志》的主角是像素潜水员阿安（Anh），跟随音乐潜入海面之下。每一集以一个国家的海岸为主题：当地的风景、音乐与海洋生物，把旅行、海洋教育与保育编织成一次随节拍升降的潜水旅程。">Anh's Diving Log follows Anh, a pixel-art diver, on a musical journey beneath the surface. Each episode is built around one country's coastline: its scenery, its music and its marine life, weaving travel, ocean education and conservation into a single dive that rises and sinks with the beat.</p>
+          <p data-en="EP1 sets Anh's dive in Vietnam's Ha Long Bay as a creative theme: limestone karsts at sunrise, a small boat, turtles in green water, generated frame by frame with AI image and video tools and cut to an original AI-composed track. I have not dived in Ha Long Bay. The inspiration comes from my own diving experiences: my first dive in Xiaoliuqiu, Taiwan, my certification dives in Egypt's Red Sea, and the Great Barrier Reef in Australia. It is where my research on AI meets the place I feel most alive: underwater." data-zh="EP1 以越南下龍灣為創作題材：日出下的喀斯特石林、一艘小船、碧綠海水裡的海龜，畫面以 AI 圖像與影片工具逐格生成，配上 AI 原創音樂剪接而成。我並沒有去過下龍灣潛水，靈感來自我的真實潛水經歷：台灣小琉球的第一次潛水、埃及紅海的考證之旅與澳洲大堡礁。這是我研究中的 AI，與我最有生命力的地方：水底世界，相遇之處。" data-sc="EP1 以越南下龙湾为创作题材：日出下的喀斯特石林、一艘小船、碧绿海水里的海龟，画面以 AI 图像与影片工具逐格生成，配上 AI 原创音乐剪接而成。我并没有去过下龙湾潜水，灵感来自我的真实潜水经历：台湾小琉球的第一次潜水、埃及红海的考证之旅与澳洲大堡礁。这是我研究中的 AI，与我最有生命力的地方：水底世界，相遇之处。">EP1 sets Anh's dive in Vietnam's Ha Long Bay as a creative theme: limestone karsts at sunrise, a small boat, turtles in green water, generated frame by frame with AI image and video tools and cut to an original AI-composed track. I have not dived in Ha Long Bay. The inspiration comes from my own diving experiences: my first dive in Xiaoliuqiu, Taiwan, my certification dives in Egypt's Red Sea, and the Great Barrier Reef in Australia. It is where my research on AI meets the place I feel most alive: underwater.</p>
+          <p data-en="The same hands-on approach grew KilnRoom's Xiaohongshu account to 3,430 followers, with a single Instagram video passing 100,000 views." data-zh="同樣的實作精神，也曾讓窯房小紅書累積 3,430 名粉絲，單條 Instagram 影片播放量突破 100,000。" data-sc="同样的实作精神，也曾让窑房小红书累积 3,430 名粉丝，单条 Instagram 影片播放量突破 100,000。">The same hands-on approach grew KilnRoom's Xiaohongshu account to 3,430 followers, with a single Instagram video passing 100,000 views.</p>
+          <div class="create-facts">
+            <span class="create-fact"><b>EP1</b><span data-en="Vietnam · Ha Long Bay" data-zh="越南 · 下龍灣" data-sc="越南 · 下龙湾">Vietnam · Ha Long Bay</span></span>
+            <span class="create-fact"><b>145</b><span data-en="BPM original AI track" data-zh="BPM · AI 原創音樂" data-sc="BPM · AI 原创音乐">BPM original AI track</span></span>
+            <span class="create-fact"><b>62s</b><span data-en="vertical short film" data-zh="直式短片" data-sc="直式短片">vertical short film</span></span>
+          </div>
+          <div class="t-tags">
+            <span class="tag" data-en="Pixel art" data-zh="像素風" data-sc="像素风">Pixel art</span>
+            <span class="tag" data-en="AI animation" data-zh="AI 動畫" data-sc="AI 动画">AI animation</span>
+            <span class="tag" data-en="AI music" data-zh="AI 音樂" data-sc="AI 音乐">AI music</span>
+            <span class="tag" data-en="Ocean conservation" data-zh="海洋保育" data-sc="海洋保育">Ocean conservation</span>
+            <span class="tag" data-en="Based on real dives" data-zh="取材自真實潛水經歷" data-sc="取材自真实潜水经历">Based on real dives</span>
+          </div>
+        </div>
+      </div>
+      <div class="pixel-wrap reveal">
+        <div class="pixel-head">
+          <div class="ph-text">
+          <h3 data-en="Pixel Miao &amp; the cats" data-zh="像素 Miao 與貓貓" data-sc="像素 Miao 与猫猫">Pixel Miao &amp; the cats</h3>
+          <p data-en="My pixel self, in four looks. Tap Miao to change outfits, tap the cat to say hello, and slide a finger or cursor across the stage: the cat will follow you." data-zh="像素版的我，四套造型。點小人換裝，點貓貓打招呼；在舞台上滑動手指或游標，貓會朝著你看。" data-sc="像素版的我，四套造型。点小人换装，点猫猫打招呼；在舞台上滑动手指或光标，猫会朝着你看。">My pixel self, in four looks. Tap Miao to change outfits, tap the cat to say hello, and slide a finger or cursor across the stage: the cat will follow you.</p>
+          </div>
+          <button type="button" class="px-toggle" id="px-toggle" aria-expanded="true" aria-controls="pixel-stage">Hide</button>
+        </div>
+        <div class="pixel-stage" id="pixel-stage">
+          <div class="px-bubble" id="px-mini-bubble"></div>
+          <div class="px-bubble" id="px-cat-bubble"></div>
+          <img class="px-mini" id="px-mini" src="assets/pixel-miao-casual.png" alt="Pixel Miao" role="button" tabindex="0" aria-label="Pixel Miao: tap to change outfit" />
+          <img class="px-cat" id="px-cat" src="assets/pixel-cat-dark.png" alt="Pixel cat" role="button" tabindex="0" aria-label="Pixel cat: tap to play" />
+          <div class="px-floor" aria-hidden="true"></div>
+        </div>
+        <div class="px-dots" id="px-dots" aria-hidden="true"></div>
+        <div class="px-controls">
+          <div class="px-outfits" id="px-outfits" role="group" aria-label="Outfits">
+            <button type="button" data-outfit="0" class="on" data-en="Casual" data-zh="日常" data-sc="日常">Casual</button>
+            <button type="button" data-outfit="1" data-en="Suit" data-zh="西裝營業" data-sc="西装营业">Suit</button>
+            <button type="button" data-outfit="2" data-en="Work mode" data-zh="工作模式" data-sc="工作模式">Work mode</button>
+            <button type="button" data-outfit="3" data-en="Diving" data-zh="潛水" data-sc="潜水">Diving</button>
+          </div>
+          <button type="button" id="px-cat-btn" data-en="Another cat" data-zh="換一隻貓" data-sc="换一只猫">Another cat</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIFE ============ -->
+  <section id="life">
+    <canvas id="particles-life" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-kicker" data-en="Life" data-zh="生活" data-sc="生活">Life</p>
+        <h2 data-en="Film cameras, open water, new cities" data-zh="膠片相機、開闊水域、陌生城市" data-sc="胶片相机、开阔水域、陌生城市">Film cameras, open water, new cities</h2>
+        <p data-en="Off duty, I travel with a film camera and an instant camera in the bag, and whenever there is a reef nearby, I am under it. The Red Sea, Giza, Sydney and the Great Barrier Reef are recent favourites." data-zh="工作之外，我帶著膠片相機與即影即有相機去旅行，附近只要有珊瑚礁，我多半就在水底。紅海、吉薩、悉尼與大堡礁，是近來最喜歡的幾個地方。" data-sc="工作之外，我带着胶片相机与即影即有相机去旅行，附近只要有珊瑚礁，我多半就在水底。红海、吉萨、悉尼与大堡礁，是近来最喜欢的几个地方。">Off duty, I travel with a film camera and an instant camera in the bag, and whenever there is a reef nearby, I am under it. The Red Sea, Giza, Sydney and the Great Barrier Reef are recent favourites.</p>
+      </div>
+      <div class="gallery">
+        <figure class="g-item g-a reveal">
+          <img src="assets/egypt-boat-flag.webp" alt="On a dive boat in Egypt, holding the Egyptian flag with the sea behind" loading="lazy" />
+          <figcaption><span data-en="Red Sea, Egypt" data-zh="紅海 · 埃及" data-sc="红海 · 埃及">Red Sea, Egypt</span><small data-en="Holding the Egyptian flag on the dive boat, shot on film" data-zh="在潛水船上舉起埃及國旗 · 膠片拍攝" data-sc="在潜水船上举起埃及国旗 · 胶片拍摄">Holding the Egyptian flag on the dive boat, shot on film</small></figcaption>
+        </figure>
+        <figure class="g-item g-b reveal">
+          <img src="assets/dive-boat-deck.webp" alt="Dive boat deck with air tanks, wetsuits and a life ring, the sea beyond" loading="lazy" />
+          <figcaption><span data-en="The dive boat deck" data-zh="潛水船甲板" data-sc="潜水船甲板">The dive boat deck</span><small data-en="Tanks lined up and wetsuits drying, ready for the next dive" data-zh="氣瓶整齊排列，潛水衣晾著，準備下一潛" data-sc="气瓶整齐排列，潜水衣晾着，准备下一潜">Tanks lined up and wetsuits drying, ready for the next dive</small></figcaption>
+        </figure>
+        <figure class="g-item g-c reveal">
+          <img src="assets/redsea-clownfish.webp" alt="Clownfish among sea anemones on a Red Sea reef, a diver watching nearby" loading="lazy" />
+          <figcaption><span data-en="Red Sea clownfish" data-zh="紅海小丑魚" data-sc="红海小丑鱼">Red Sea clownfish</span><small data-en="Clownfish at home in their anemone" data-zh="住在海葵裡的小丑魚" data-sc="住在海葵里的小丑鱼">Clownfish at home in their anemone</small></figcaption>
+        </figure>
+        <figure class="g-item g-d reveal">
+          <img src="assets/scuba.jpg" alt="Scuba diving in deep blue water at the Great Barrier Reef" loading="lazy" />
+          <figcaption><span data-en="Great Barrier Reef, Australia" data-zh="大堡礁 · 澳洲" data-sc="大堡礁 · 澳洲">Great Barrier Reef, Australia</span><small data-en="Scuba diving off Cairns" data-zh="凱恩斯外海水肺潛水" data-sc="凯恩斯外海水肺潜水">Scuba diving off Cairns</small></figcaption>
+        </figure>
+        <figure class="g-item g-e reveal">
+          <img src="assets/giza-collage.webp" alt="The Sphinx at Giza, and friends at a rooftop cafe with the pyramids in view" loading="lazy" />
+          <figcaption><span data-en="Giza, Egypt" data-zh="吉薩 · 埃及" data-sc="吉萨 · 埃及">Giza, Egypt</span><small data-en="The Sphinx, and breakfast with the pyramids in view" data-zh="獅身人面像，還有看著金字塔的早餐" data-sc="狮身人面像，还有看着金字塔的早餐">The Sphinx, and breakfast with the pyramids in view</small></figcaption>
+        </figure>
+        <figure class="g-item g-f reveal">
+          <img src="assets/pyramid-portrait.webp" alt="Standing on the Giza plateau with the pyramid of Khafre behind" loading="lazy" />
+          <figcaption><span data-en="By the pyramids" data-zh="金字塔旁" data-sc="金字塔旁">By the pyramids</span><small data-en="The pyramid of Khafre, Giza plateau" data-zh="卡夫拉金字塔 · 吉薩高原" data-sc="卡夫拉金字塔 · 吉萨高原">The pyramid of Khafre, Giza plateau</small></figcaption>
+        </figure>
+        <figure class="g-item g-g reveal">
+          <img src="assets/baishuitai-curves-white.jpg" alt="Curved white travertine terrace rims around turquoise pools at Baishuitai, Shangri-La, Yunnan" loading="lazy" />
+          <figcaption><span data-en="Baishuitai, Shangri-La, Yunnan" data-zh="雲南香格里拉白水台" data-sc="云南香格里拉白水台">Baishuitai, Shangri-La, Yunnan</span><small data-en="Curved white travertine rims around turquoise pools" data-zh="白色鈣華弧線環抱碧藍水池" data-sc="白色钙华弧线环抱碧蓝水池">Curved white travertine rims around turquoise pools</small></figcaption>
+        </figure>
+      </div>
+      <div class="life-video reveal">
+        <div class="video-shell">
+          <span class="video-badge" data-en="Fun Dive" data-zh="約潛 · Fun Dive" data-sc="约潜 · Fun Dive">Fun Dive</span>
+          <video class="vid-adaptive" data-hls="assets/hls/redsea/master.m3u8" data-mobile-src="assets/redsea-mobile.mp4" controls playsinline webkit-playsinline preload="metadata" poster="assets/redsea-dive-poster.webp" aria-label="Scuba diving footage on a Red Sea coral reef">
+            <source src="assets/redsea-dive.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div>
+          <h3 data-en="Let's go dive" data-zh="一起來潛水吧" data-sc="一起来潜水吧">Let's go dive</h3>
+          <div class="t-tags">
+            <span class="tag" data-en="Red Sea, Egypt" data-zh="埃及 · 紅海" data-sc="埃及 · 红海">Red Sea, Egypt</span>
+            <span class="tag" data-en="Coral reef dive" data-zh="珊瑚礁潛水" data-sc="珊瑚礁潜水">Coral reef dive</span>
+            <span class="tag" data-en="PADI OW &amp; AOW certified, Red Sea, Egypt" data-zh="已持有 OW 與 AOW 潛水證書，於埃及紅海考取" data-sc="已持有 OW 与 AOW 潜水证书，于埃及红海考取">PADI OW &amp; AOW certified, Red Sea, Egypt</span>
+          </div>
+        </div>
+      </div>
+      <div class="life-notes">
+        <div class="life-note reveal">
+          <h3 data-en="Film photography" data-zh="膠片攝影" data-sc="胶片摄影">Film photography</h3>
+          <p data-en="Thirty-six frames at a time, film slows me down and makes every shot a decision. The Egypt boat photographs above were shot on film." data-zh="一卷三十六張，膠片讓我慢下來，每一次快門都是一個決定。上面埃及潛水船的照片，正是膠片拍的。" data-sc="一卷三十六张，胶片让我慢下来，每一次快门都是一个决定。上面埃及潜水船的照片，正是胶片拍的。">Thirty-six frames at a time, film slows me down and makes every shot a decision. The Egypt boat photographs above were shot on film.</p>
+        </div>
+        <div class="life-note reveal">
+          <h3 data-en="Scuba diving" data-zh="水肺潛水" data-sc="水肺潜水">Scuba diving</h3>
+          <p data-en="From daytime reefs to a night dive with sharks at the Great Barrier Reef, and clownfish gardens in the Red Sea, the quietest place on earth is below the surface." data-zh="從白天的珊瑚礁、大堡礁與鯊魚同游的夜潛，到紅海的海葵花園，世上最安靜的地方，在海面之下。" data-sc="从白天的珊瑚礁、大堡礁与鲨鱼同游的夜潜，到红海的海葵花园，世上最安静的地方，在海面之下。">From daytime reefs to a night dive with sharks at the Great Barrier Reef, and clownfish gardens in the Red Sea, the quietest place on earth is below the surface.</p>
+          <p style="margin-top:10px" data-en="PADI OW &amp; AOW certified, Red Sea, Egypt" data-zh="已持有 OW 與 AOW 潛水證書，於埃及紅海考取" data-sc="已持有 OW 与 AOW 潜水证书，于埃及红海考取">PADI OW &amp; AOW certified, Red Sea, Egypt</p>
+        </div>
+        <div class="life-note reveal">
+          <h3 data-en="Travel" data-zh="旅行" data-sc="旅行">Travel</h3>
+          <p data-en="Sydney, Egypt and beyond, new cities are fieldwork for a translator: every trip is a lesson in how people actually speak." data-zh="悉尼、埃及與更遠的地方，對譯者而言，新城市就是田野調查：每趟旅程，都是一課真實的語言。" data-sc="悉尼、埃及与更远的地方，对译者而言，新城市就是田野调查：每趟旅程，都是一课真实的语言。">Sydney, Egypt and beyond, new cities are fieldwork for a translator: every trip is a lesson in how people actually speak.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY STRIP ============ -->
+  <div class="journey" id="journey" aria-label="Journey photos">
+    <div class="journey-head"><h3 data-en="The journey so far" data-zh="一路走來" data-sc="一路走来">The journey so far</h3><span data-en="Drag or swipe →" data-zh="拖動或滑動 →" data-sc="拖动或滑动 →">Drag or swipe →</span></div>
+    <div class="journey-viewport" id="journey-viewport" tabindex="0">
+      <div class="journey-track">
+        <figure class="j-card" style="margin:0"><div class="j-visual" aria-hidden="true"><span>香</span></div><figcaption><span data-en="Hong Kong" data-zh="香港" data-sc="香港">Hong Kong</span><small data-en="Home base" data-zh="家，也是故事開始的地方" data-sc="家，也是故事开始的地方">Home base</small></figcaption></figure>
+        <figure class="j-card" style="margin:0"><div class="j-visual" aria-hidden="true"><span>京</span></div><figcaption><span data-en="Beijing" data-zh="北京" data-sc="北京">Beijing</span><small data-en="BA years at BLCU, 2019–2024" data-zh="北京語言大學的本科歲月" data-sc="北京语言大学的本科岁月">BA years at BLCU, 2019–2024</small></figcaption></figure>
+        <figure class="j-card" style="margin:0"><div class="j-visual" aria-hidden="true"><span>廣</span></div><figcaption><span data-en="Guangzhou" data-zh="廣州" data-sc="广州">Guangzhou</span><small data-en="Master's at Jinan; interpreted on the hotline" data-zh="碩士與口譯的日子" data-sc="硕士与口译的日子">Master's at Jinan; interpreted on the hotline</small></figcaption></figure>
+        <figure class="j-card" style="margin:0"><div class="j-visual" aria-hidden="true"><span>悉</span></div><figcaption><span data-en="Sydney" data-zh="悉尼" data-sc="悉尼">Sydney</span><small data-en="Opera House light, film camera in hand" data-zh="歌劇院的光，膠片相機在手" data-sc="歌剧院的光，胶片相机在手">Opera House light, film camera in hand</small></figcaption></figure>
+        <figure class="j-card" style="margin:0"><div class="j-visual" aria-hidden="true"><span>琉</span></div><figcaption><span data-en="Xiaoliuqiu, Taiwan" data-zh="小琉球 · 台灣" data-sc="小琉球 · 台湾">Xiaoliuqiu, Taiwan</span><small data-en="My first dive, and my first sea turtles" data-zh="第一次潛水，第一次見到海龜" data-sc="第一次潜水，第一次见到海龟">My first dive, and my first sea turtles</small></figcaption></figure>
+        <figure class="j-card" style="margin:0"><div class="j-visual" aria-hidden="true"><span>滇</span></div><figcaption><span data-en="Shangri-La, Yunnan" data-zh="香格里拉 · 雲南" data-sc="香格里拉 · 云南">Shangri-La, Yunnan</span><small data-en="Baishuitai travertine terraces" data-zh="白水台鈣華梯田" data-sc="白水台钙华梯田">Baishuitai travertine terraces</small></figcaption></figure>
+        <figure class="j-card" style="margin:0"><img src="assets/lounge-a.jpg" alt="Sitting back in a wicker chair with a drink, off duty" draggable="false" /><figcaption><span data-en="Slow evenings" data-zh="慢下來的晚上" data-sc="慢下来的晚上">Slow evenings</span><small data-en="Off duty, between one city and the next" data-zh="在城市之間休息" data-sc="在城市之间休息">Off duty, between one city and the next</small></figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <p class="sec-kicker" style="margin-bottom:12px" data-en="Contact" data-zh="聯絡" data-sc="联络">Contact</p>
+        <h2 data-en="Let's talk" data-zh="聊聊吧" data-sc="聊聊吧">Let's talk</h2>
+        <p data-en="Interpreting assignments, translation projects, research collaboration, or just a conversation about language and AI. My inbox is open." data-zh="口譯任務、翻譯項目、研究合作，或只是聊聊語言與 AI，我的信箱隨時開放。" data-sc="口译任务、翻译项目、研究合作，或只是聊聊语言与 AI，我的信箱随时开放。">Interpreting assignments, translation projects, research collaboration, or just a conversation about language and AI. My inbox is open.</p>
+        <div class="contact-actions">
+          <a class="btn btn-sand" href="mailto:murielmiao77@gmail.com">murielmiao77@gmail.com</a>
+          <button type="button" class="btn btn-outline" id="copy-email" data-en="Copy email" data-zh="複製電郵" data-sc="复制电邮">Copy email</button>
+        </div>
+        <p class="copied-note" id="copied-note" aria-live="polite"></p>
+        <p class="contact-meta">
+          <b data-en="Based across" data-zh="常駐" data-sc="常驻">Based across</b>
+          <span data-en="Hong Kong · Guangzhou · Beijing, open to overseas assignments and business travel." data-zh="香港 · 廣州 · 北京，樂意接受海外任務與商務出差。" data-sc="香港 · 广州 · 北京，乐意接受海外任务与商务出差。">Hong Kong · Guangzhou · Beijing, open to overseas assignments and business travel.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-btn" id="lb-close" aria-label="Close">✕</button>
+  <button type="button" class="lb-btn" id="lb-prev" aria-label="Previous photo">‹</button>
+  <img id="lb-img" alt="" />
+  <div id="lb-caption"></div>
+  <button type="button" class="lb-btn" id="lb-next" aria-label="Next photo">›</button>
+  <div id="lb-counter"></div>
+  <div id="lb-zoom-hint">Pinch or scroll to zoom · 捏合或滾動縮放</div>
+</div>
+<canvas id="trail-canvas" aria-hidden="true"></canvas>
+<div id="gesture-hint" role="status"><span class="gh-icon">⇆</span><span>Drag / Swipe to explore · 拖動探索</span></div>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 <span class="foot-name" data-en="Miao Sui Man" data-zh="繆瑞敏" data-sc="缪瑞敏">Miao Sui Man</span></span>
+    <span>
+      <a href="#experience" data-en="Experience" data-zh="經歷" data-sc="经历">Experience</a>
+      &nbsp;·&nbsp;
+      <a href="#creations" data-en="AI Creations" data-zh="AI 創作" data-sc="AI 创作">AI Creations</a>
+      &nbsp;·&nbsp;
+      <a href="#life" data-en="Life" data-zh="生活" data-sc="生活">Life</a>
+      &nbsp;·&nbsp;
+      <a href="#contact" data-en="Contact" data-zh="聯絡" data-sc="联络">Contact</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:murielmiao77@gmail.com" data-en="Email" data-zh="電郵" data-sc="电邮">Email</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var current = 'en';
+  var translatable = document.querySelectorAll('[data-en]');
+  var pageTitles = {
+    en: 'Miao Sui Man, Interpreter & Translation Researcher',
+    zh: '繆瑞敏，口譯員與翻譯研究者',
+    sc: '缪瑞敏，口译员与翻译研究者'
+  };
+  function setLang(lang){
+    current = lang;
+    document.documentElement.lang = (lang === 'zh') ? 'zh-Hant' : (lang === 'sc' ? 'zh-Hans' : 'en');
+    translatable.forEach(function(el){
+      var t = el.getAttribute('data-' + lang);
+      if (t !== null) el.textContent = t;
+    });
+    document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+    document.getElementById('btn-zh').setAttribute('aria-pressed', lang === 'zh' ? 'true' : 'false');
+    document.getElementById('btn-sc').setAttribute('aria-pressed', lang === 'sc' ? 'true' : 'false');
+    document.body.classList.toggle('lang-zh', lang === 'zh');
+    document.body.classList.toggle('lang-sc', lang === 'sc');
+    document.title = pageTitles[lang] || pageTitles.en;
+    var note = document.getElementById('copied-note');
+    if (note) note.textContent = '';
+  }
+  document.getElementById('btn-en').addEventListener('click', function(){ setLang('en'); });
+  document.getElementById('btn-zh').addEventListener('click', function(){ setLang('zh'); });
+  document.getElementById('btn-sc').addEventListener('click', function(){ setLang('sc'); });
+
+  // Mobile menu toggle
+  var menuBtn = document.getElementById('menu-btn');
+  var mobileMenu = document.getElementById('mobile-menu');
+  function closeMenu(){
+    if (mobileMenu) mobileMenu.classList.remove('open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (menuBtn && mobileMenu){
+    menuBtn.addEventListener('click', function(){
+      var open = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function(e){
+      if (mobileMenu.classList.contains('open') && !e.target.closest('header.site')) closeMenu();
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeMenu(); });
+  }
+
+  // In-page anchors: smooth scroll to the target section, close the mobile menu
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var hash = a.getAttribute('href');
+      if (!hash || hash.length < 2) return;
+      var target = document.querySelector(hash);
+      if (!target) return;
+      e.preventDefault();
+      closeMenu();
+      var reduceNow = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduceNow ? 'auto' : 'smooth', block: 'start' });
+      try { history.replaceState(null, '', hash); } catch (err) {}
+    });
+  });
+
+  // Copy email
+  var copyBtn = document.getElementById('copy-email');
+  copyBtn.addEventListener('click', function(){
+    var email = 'murielmiao77@gmail.com';
+    var note = document.getElementById('copied-note');
+    function done(){
+      note.textContent = (current === 'zh') ? '電郵地址已複製。' : (current === 'sc' ? '邮箱地址已复制。' : 'Email address copied.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // Reveal on scroll + language bars
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fillBars(scope){
+    scope.querySelectorAll('.bar i').forEach(function(b){
+      b.style.width = b.getAttribute('data-w') + '%';
+    });
+  }
+  if ('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          fillBars(en.target);
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    // Safety net: fill any language bars even if their section was never scrolled to.
+    setTimeout(function(){ fillBars(document); }, 2500);
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){
+      el.classList.add('in'); fillBars(el);
+    });
+    fillBars(document);
+  }
+})();
+</script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  var isTouch = !finePointer || ('ontouchstart' in window && !finePointer);
+
+  /* Marquee content (duplicated for seamless loop) */
+  var words = ['English','粵語','普通話','日本語','Tiếng Việt','Interpreting','翻譯','口譯','Cross-cultural','AI Translation'];
+  var track = document.getElementById('marquee-track');
+  if(track){
+    var html='';
+    for(var r=0;r<2;r++){ html+='<span>'; words.forEach(function(w){ html+= w + ' <i>◆</i> '; }); html+='</span>'; }
+    track.innerHTML = html;
+  }
+
+  /* Scroll progress */
+  var pbar = document.getElementById('progress-bar');
+  var ticking=false;
+  function updateProgress(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?(h.scrollTop/max):0;
+    if(pbar) pbar.style.transform='scaleX('+p+')';
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(updateProgress);} },{passive:true});
+  updateProgress();
+
+  /* Active nav highlight */
+  var navLinks=document.querySelectorAll('nav.links a');
+  var sections=['about','experience','education','skills','creations','life','contact'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var navIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+en.target.id); });
+        }
+      });
+    },{rootMargin:'-38% 0px -55% 0px'});
+    sections.forEach(function(s){ navIO.observe(s); });
+  }
+
+  /* Counters */
+  function animateCounter(el){
+    var target=parseFloat(el.getAttribute('data-count')||'0');
+    var suffix=el.getAttribute('data-suffix')||'';
+    var dec=parseInt(el.getAttribute('data-decimal')||'0',10);
+    if(reduce || target===0){ el.textContent=(dec?target.toFixed(dec):target)+suffix; return; }
+    var start=null, dur=1400;
+    function step(ts){
+      if(!start) start=ts;
+      var p=Math.min((ts-start)/dur,1);
+      var eased=1-Math.pow(1-p,3);
+      var val=target*eased;
+      el.textContent=(dec?val.toFixed(dec):Math.round(val))+suffix;
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters=document.querySelectorAll('.counter');
+  if('IntersectionObserver' in window){
+    var cIO=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ animateCounter(en.target); cIO.unobserve(en.target); } });
+    },{threshold:.4});
+    counters.forEach(function(c){ cIO.observe(c); });
+  } else { counters.forEach(animateCounter); }
+
+  /* Staggered reveal delays */
+  document.querySelectorAll('.gallery, .fact-list, .edu-grid, .life-notes, .chips').forEach(function(parent){
+    Array.prototype.forEach.call(parent.children,function(child,i){ child.style.animationDelay=(i*0.08)+'s'; });
+  });
+  document.querySelectorAll('.timeline .t-item').forEach(function(item,i){ item.style.animationDelay=(i*0.06)+'s'; });
+
+  if(reduce || isTouch) return;
+
+  /* Ambient glow + custom cursor (desktop, pointer:fine only) */
+  document.body.classList.add('has-glow','has-cursor');
+  var glow=document.getElementById('ambient-glow');
+  var dot=document.getElementById('cursor-dot');
+  var ring=document.getElementById('cursor-ring');
+  var mx=window.innerWidth/2, my=window.innerHeight/2;
+  var gx=mx, gy=my, rx=mx, ry=my;
+  var rafId=null;
+  function loop(){
+    gx+=(mx-gx)*0.08; gy+=(my-gy)*0.08;
+    rx+=(mx-rx)*0.22; ry+=(my-ry)*0.22;
+    if(glow) glow.style.transform='translate('+(gx-320)+'px,'+(gy-320)+'px)';
+    if(ring) ring.style.transform='translate('+(rx)+'px,'+(ry)+'px) translate(-50%,-50%)';
+    if(Math.abs(mx-gx)>0.3||Math.abs(my-gy)>0.3||Math.abs(mx-rx)>0.3||Math.abs(my-ry)>0.3){ rafId=requestAnimationFrame(loop); } else { rafId=null; }
+  }
+  function kick(){ if(!rafId) rafId=requestAnimationFrame(loop); }
+  document.addEventListener('mousemove',function(e){
+    mx=e.clientX; my=e.clientY;
+    if(dot) dot.style.transform='translate('+mx+'px,'+my+'px) translate(-50%,-50%)';
+    kick();
+  },{passive:true});
+  /* Cursor hover expand */
+  document.querySelectorAll('a,button,.g-item,.chip,.tag,.edu-card,.fact').forEach(function(el){
+    el.addEventListener('mouseenter',function(){ if(ring) ring.classList.add('is-hover'); });
+    el.addEventListener('mouseleave',function(){ if(ring) ring.classList.remove('is-hover'); });
+  });
+
+  /* Hero parallax: mouse + scroll */
+  var hero=document.getElementById('hero');
+  var heroPhoto=document.querySelector('.hero-photo');
+  var heroText=document.querySelector('.hero-text-layer');
+  var heroImg=heroPhoto?heroPhoto.querySelector('img'):null;
+  if(hero){
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect();
+      var nx=((e.clientX-r.left)/r.width-0.5)*2;
+      var ny=((e.clientY-r.top)/r.height-0.5)*2;
+      if(heroPhoto) heroPhoto.style.transform='translate('+(nx*10)+'px,'+(ny*8)+'px)';
+      if(heroText) heroText.style.transform='translate('+(nx*-7)+'px,'+(ny*-5)+'px)';
+    });
+    hero.addEventListener('mouseleave',function(){
+      if(heroPhoto) heroPhoto.style.transform='';
+      if(heroText) heroText.style.transform='';
+    });
+    if(heroImg){
+      heroImg.style.transition='transform .3s ease-out';
+      window.addEventListener('scroll',function(){
+        var y=window.scrollY;
+        if(y<window.innerHeight) heroImg.style.transform='translateY('+(y*0.06)+'px) scale(1.06)';
+      },{passive:true});
+    }
+    if(heroPhoto) heroPhoto.style.transition='transform .35s ease-out';
+    if(heroText) heroText.style.transition='transform .35s ease-out';
+  }
+
+  /* Magnetic buttons */
+  document.querySelectorAll('.btn-primary,.btn-sand,.hero-cta .btn,.contact-actions .btn').forEach(function(btn){
+    btn.addEventListener('mousemove',function(e){
+      var r=btn.getBoundingClientRect();
+      var x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+      btn.style.transform='translate('+(x*0.22)+'px,'+(y*0.28)+'px)';
+    });
+    btn.addEventListener('mouseleave',function(){ btn.style.transform=''; });
+  });
+
+  /* 3D tilt cards + sheen */
+  var tiltEls=document.querySelectorAll('.edu-card,.fact,.g-item,.life-note,.research,.t-item');
+  tiltEls.forEach(function(card){
+    card.classList.add('tilt');
+    card.style.perspective='900px';
+    card.addEventListener('mousemove',function(e){
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      var rX=(0.5-py)*6, rY=(px-0.5)*6;
+      card.style.transform='perspective(900px) rotateX('+rX.toFixed(2)+'deg) rotateY('+rY.toFixed(2)+'deg)';
+      card.style.setProperty('--mx',(px*100)+'%');
+      card.style.setProperty('--my',(py*100)+'%');
+    });
+    card.addEventListener('mouseleave',function(){ card.style.transform=''; });
+  });
+})();
+</script>
+<script>
+(function(){
+  /* Gallery lightbox: works on touch too */
+  var items=Array.prototype.slice.call(document.querySelectorAll('.g-item'));
+  var lb=document.getElementById('lightbox');
+  if(!lb||!items.length) return;
+  var lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-caption'), lbCount=document.getElementById('lb-counter');
+  var idx=0, lastFocus=null;
+  function captionFor(item){
+    var cap=item.querySelector('figcaption');
+    return cap?cap.innerHTML:'';
+  }
+  function show(i){
+    idx=(i+items.length)%items.length;
+    var img=items[idx].querySelector('img');
+    lbImg.src=img.currentSrc||img.src;
+    lbImg.alt=img.alt||'';
+    lbCap.innerHTML=captionFor(items[idx]);
+    lbCount.textContent=(idx+1)+' / '+items.length;
+  }
+  function open(i){ lastFocus=document.activeElement; show(i); lb.classList.add('open'); document.body.style.overflow='hidden'; document.getElementById('lb-close').focus(); }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+  items.forEach(function(item,i){
+    item.setAttribute('tabindex','0'); item.setAttribute('role','button');
+    item.addEventListener('click',function(){ open(i); });
+    item.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(i); } });
+  });
+  document.getElementById('lb-close').addEventListener('click',close);
+  document.getElementById('lb-prev').addEventListener('click',function(e){ e.stopPropagation(); show(idx-1); });
+  document.getElementById('lb-next').addEventListener('click',function(e){ e.stopPropagation(); show(idx+1); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowLeft') show(idx-1);
+    if(e.key==='ArrowRight') show(idx+1);
+  });
+  /* Touch swipe */
+  var tx=null;
+  lb.addEventListener('touchstart',function(e){ tx=e.changedTouches[0].clientX; },{passive:true});
+  lb.addEventListener('touchend',function(e){
+    if(tx===null) return;
+    var dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>48) show(idx+(dx<0?1:-1));
+    tx=null;
+  },{passive:true});
+})();
+</script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  /* ---------- Gesture hint ---------- */
+  var hint = document.getElementById('gesture-hint');
+  var hintGone = false;
+  function dismissHint(){ if(hintGone) return; hintGone = true; if(hint) hint.classList.remove('show'); }
+  if(hint && !reduce){ setTimeout(function(){ if(!hintGone) hint.classList.add('show'); }, 900); setTimeout(dismissHint, 6000); }
+  ['pointerdown','touchstart','wheel'].forEach(function(ev){ window.addEventListener(ev, function(){ setTimeout(dismissHint, 1200); }, {passive:true, once:false}); });
+
+  /* ---------- Particle constellations ---------- */
+  function makeParticles(canvasId, count, linkDist){
+    var canvas = document.getElementById(canvasId);
+    if(!canvas || reduce) return null;
+    var ctx = canvas.getContext('2d');
+    var W=0,H=0, parts=[], bursts=[];
+    var pointer = {x:-9999,y:-9999,active:false};
+    var running = true;
+    function resize(){
+      var r = canvas.parentElement.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio||1, 2);
+      W = r.width; H = r.height;
+      canvas.width = W*dpr; canvas.height = H*dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    }
+    function seed(){
+      parts = [];
+      var n = Math.max(18, Math.min(count, Math.floor(W*H/26000)));
+      for(var i=0;i<n;i++) parts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.7});
+    }
+    function frame(){
+      if(!running){ requestAnimationFrame(frame); return; }
+      ctx.clearRect(0,0,W,H);
+      var i,j,p;
+      for(i=0;i<parts.length;i++){
+        p = parts[i];
+        p.x += p.vx; p.y += p.vy;
+        if(p.x<0||p.x>W) p.vx*=-1;
+        if(p.y<0||p.y>H) p.vy*=-1;
+        if(pointer.active){
+          var dx = p.x-pointer.x, dy = p.y-pointer.y, d2 = dx*dx+dy*dy;
+          if(d2 < 130*130 && d2 > 1){ var d=Math.sqrt(d2); var f=(130-d)/130*0.55; p.x += dx/d*f*2.2; p.y += dy/d*f*2.2; }
+        }
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,6.2832);
+        ctx.fillStyle = i%3===0 ? 'rgba(255,246,224,.85)' : 'rgba(212,171,99,.8)';
+        ctx.fill();
+      }
+      for(i=0;i<parts.length;i++) for(j=i+1;j<parts.length;j++){
+        var a=parts[i],b=parts[j],ddx=a.x-b.x,ddy=a.y-b.y,dd=ddx*ddx+ddy*ddy;
+        if(dd < linkDist*linkDist){ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.strokeStyle='rgba(212,171,99,'+(0.16*(1-dd/(linkDist*linkDist)))+')'; ctx.lineWidth=1; ctx.stroke(); }
+      }
+      for(i=bursts.length-1;i>=0;i--){
+        var bu = bursts[i]; bu.life -= 0.02;
+        if(bu.life<=0){ bursts.splice(i,1); continue; }
+        bu.x += bu.vx; bu.y += bu.vy; bu.vx*=.96; bu.vy*=.96;
+        ctx.beginPath(); ctx.arc(bu.x,bu.y,bu.r*bu.life+0.4,0,6.2832);
+        ctx.fillStyle='rgba(255,214,140,'+(bu.life*0.9)+')'; ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    resize(); seed(); frame();
+    window.addEventListener('resize', function(){ resize(); seed(); });
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ running = en[0].isIntersecting; }).observe(canvas); }
+    return {
+      setPointer:function(x,y){ pointer.x=x; pointer.y=y; pointer.active=true; },
+      clearPointer:function(){ pointer.active=false; },
+      burst:function(x,y){ for(var k=0;k<16;k++){ var a=Math.random()*6.2832, s=Math.random()*3.2+0.6; bursts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:Math.random()*2+1,life:1}); } }
+    };
+  }
+  var heroFx = makeParticles('particles-hero', 70, 110);
+  var lifeFx = makeParticles('particles-life', 46, 95);
+  function localPoint(canvas, e){ var r = canvas.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+  var heroEl = document.getElementById('hero');
+  var lifeEl = document.getElementById('life');
+  var heroCanvas = document.getElementById('particles-hero');
+  var lifeCanvas = document.getElementById('particles-life');
+  window.addEventListener('pointermove', function(e){
+    if(heroFx && heroCanvas){ var p1 = localPoint(heroCanvas, e); if(p1.x>=0&&p1.y>=0&&p1.x<=heroCanvas.clientWidth&&p1.y<=heroCanvas.clientHeight) heroFx.setPointer(p1.x,p1.y); else heroFx.clearPointer(); }
+    if(lifeFx && lifeCanvas){ var p2 = localPoint(lifeCanvas, e); if(p2.x>=0&&p2.y>=0&&p2.x<=lifeCanvas.clientWidth&&p2.y<=lifeCanvas.clientHeight) lifeFx.setPointer(p2.x,p2.y); else lifeFx.clearPointer(); }
+  }, {passive:true});
+  if(heroEl){ heroEl.addEventListener('pointerdown', function(e){ if(heroFx && heroCanvas){ var p=localPoint(heroCanvas,e); heroFx.burst(p.x,p.y); } }); }
+  if(lifeEl){ lifeEl.addEventListener('pointerdown', function(e){ if(lifeFx && lifeCanvas){ var p=localPoint(lifeCanvas,e); lifeFx.burst(p.x,p.y); } }); }
+
+  /* ---------- Mouse-trail sparkles ---------- */
+  (function(){
+    if(reduce) return;
+    var c = document.getElementById('trail-canvas'); if(!c) return;
+    var ctx = c.getContext('2d');
+    var W,H,dpr, dots=[], last=0, lastX=-1,lastY=-1;
+    function rs(){ dpr=Math.min(window.devicePixelRatio||1,2); W=window.innerWidth; H=window.innerHeight; c.width=W*dpr; c.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    rs(); window.addEventListener('resize', rs);
+    function spawn(x,y,big){
+      for(var i=0;i<(big?5:2);i++) dots.push({x:x+(Math.random()-.5)*14, y:y+(Math.random()-.5)*14, vx:(Math.random()-.5)*.5, vy:-Math.random()*.7-.2, life:1, r:Math.random()*2.2+1, star:Math.random()>.55});
+      if(dots.length>140) dots.splice(0, dots.length-140);
+    }
+    window.addEventListener('pointermove', function(e){
+      var now = performance.now();
+      var moved = lastX<0 ? 99 : Math.hypot(e.clientX-lastX, e.clientY-lastY);
+      if(now-last > 34 && moved > 6){ spawn(e.clientX, e.clientY, false); last=now; lastX=e.clientX; lastY=e.clientY; }
+    }, {passive:true});
+    window.addEventListener('pointerdown', function(e){ spawn(e.clientX, e.clientY, true); }, {passive:true});
+    (function loop(){
+      ctx.clearRect(0,0,W,H);
+      for(var i=dots.length-1;i>=0;i--){
+        var d=dots[i]; d.life-=0.022; if(d.life<=0){ dots.splice(i,1); continue; }
+        d.x+=d.vx; d.y+=d.vy;
+        ctx.save(); ctx.globalAlpha = d.life*0.85; ctx.fillStyle = d.star ? '#ffe9b8' : '#d4ab63';
+        if(d.star){
+          var r=d.r*2.4*d.life+1; ctx.translate(d.x,d.y);
+          ctx.beginPath(); ctx.moveTo(0,-r); ctx.lineTo(r*.28,-r*.28); ctx.lineTo(r,0); ctx.lineTo(r*.28,r*.28); ctx.lineTo(0,r); ctx.lineTo(-r*.28,r*.28); ctx.lineTo(-r,0); ctx.lineTo(-r*.28,-r*.28); ctx.closePath(); ctx.fill();
+        } else { ctx.beginPath(); ctx.arc(d.x,d.y,d.r*d.life+.4,0,6.2832); ctx.fill(); }
+        ctx.restore();
+      }
+      requestAnimationFrame(loop);
+    })();
+  })();
+
+  /* ---------- Hero drag-to-explore 3D + swipe photo cycle ---------- */
+  (function(){
+    if(!heroEl) return;
+    var grid = heroEl.querySelector('.hero-grid');
+    var photo = heroEl.querySelector('.hero-photo');
+    var text = heroEl.querySelector('.hero-text-layer');
+    var chips = Array.prototype.slice.call(heroEl.querySelectorAll('.float-chip'));
+    var bgImgs = Array.prototype.slice.call(heroEl.querySelectorAll('.hero-bg img'));
+    var dots = Array.prototype.slice.call(heroEl.querySelectorAll('.hero-dots button'));
+    var bgIdx = 0;
+    function setBg(i){
+      bgIdx = (i+bgImgs.length)%bgImgs.length;
+      bgImgs.forEach(function(im,k){ im.classList.toggle('active', k===bgIdx); });
+      dots.forEach(function(d,k){ d.setAttribute('aria-current', k===bgIdx?'true':'false'); });
+    }
+    dots.forEach(function(d,k){ d.addEventListener('click', function(e){ e.stopPropagation(); setBg(k); }); });
+
+    var dragging=false, startX=0, startY=0, curX=0, curY=0, tgtX=0, tgtY=0, velX=0, lastPX=0, moved=0, startT=0;
+    function apply(){
+      if(grid && !reduce) grid.style.transform = 'perspective(1100px) rotateY('+(curX*7).toFixed(2)+'deg) rotateX('+(-curY*5).toFixed(2)+'deg)';
+      chips.forEach(function(ch){
+        var dep = parseFloat(ch.getAttribute('data-depth')||'18');
+        ch.style.transform = 'translate('+(curX*dep).toFixed(1)+'px,'+(curY*dep*.7).toFixed(1)+'px)';
+      });
+      if(photo && !reduce) photo.style.translate = (curX*10)+'px '+(curY*7)+'px';
+      if(text && !reduce) text.style.translate = (curX*-6)+'px '+(curY*-4)+'px';
+    }
+    (function spring(){
+      curX += (tgtX-curX)*0.09; curY += (tgtY-curY)*0.09;
+      if(!dragging){ tgtX *= 0.94; tgtY *= 0.94; if(Math.abs(tgtX)<0.001) tgtX=0; if(Math.abs(tgtY)<0.001) tgtY=0; }
+      apply();
+      requestAnimationFrame(spring);
+    })();
+    heroEl.addEventListener('pointerdown', function(e){
+      if(e.target.closest('a,button')) return;
+      dragging=true; moved=0; startX=lastPX=e.clientX; startY=e.clientY; startT=performance.now(); velX=0;
+    });
+    window.addEventListener('pointermove', function(e){
+      if(!dragging) return;
+      var dx=e.clientX-startX, dy=e.clientY-startY;
+      moved=Math.max(moved, Math.abs(dx));
+      velX = e.clientX-lastPX; lastPX=e.clientX;
+      tgtX = Math.max(-1, Math.min(1, dx/160));
+      tgtY = Math.max(-1, Math.min(1, dy/160));
+    }, {passive:true});
+    window.addEventListener('pointerup', function(e){
+      if(!dragging) return; dragging=false;
+      var dx=e.clientX-startX, dy=e.clientY-startY, dt=Math.max(performance.now()-startT,1);
+      var flick = Math.abs(velX)>7 || (Math.abs(dx)>60 && Math.abs(dx)/dt>0.35);
+      if(Math.abs(dx)>54 && Math.abs(dx)>Math.abs(dy)*1.25){
+        setBg(bgIdx + (dx<0?1:-1));
+      } else if(!finePointer && Math.abs(dy)>90 && Math.abs(dy)>Math.abs(dx)*1.4){
+        /* Section swipe nav: only from hero chrome */
+        var target = document.getElementById(dy<0 ? 'about' : 'top');
+        if(target) target.scrollIntoView({behavior: reduce?'auto':'smooth'});
+      }
+      tgtX += Math.max(-.6, Math.min(.6, velX*0.03)); /* inertia kick */
+    });
+    heroEl.addEventListener('pointerleave', function(){ if(!finePointer) return; });
+  })();
+
+  /* ---------- Journey strip drag-to-scroll ---------- */
+  (function(){
+    var vp = document.getElementById('journey-viewport'); if(!vp) return;
+    var down=false, sx=0, sl=0, movedJ=false;
+    vp.addEventListener('pointerdown', function(e){ down=true; movedJ=false; sx=e.clientX; sl=vp.scrollLeft; vp.classList.add('dragging'); });
+    window.addEventListener('pointermove', function(e){ if(!down) return; var dx=e.clientX-sx; if(Math.abs(dx)>4) movedJ=true; vp.scrollLeft = sl-dx; }, {passive:true});
+    window.addEventListener('pointerup', function(){ down=false; vp.classList.remove('dragging'); });
+    vp.addEventListener('click', function(e){ if(movedJ){ e.preventDefault(); e.stopPropagation(); movedJ=false; } }, true);
+    vp.addEventListener('keydown', function(e){ if(e.key==='ArrowRight') vp.scrollBy({left:320,behavior:'smooth'}); if(e.key==='ArrowLeft') vp.scrollBy({left:-320,behavior:'smooth'}); });
+  })();
+
+  /* ---------- Press-and-hold ripple ---------- */
+  (function(){
+    var targets = document.querySelectorAll('.g-item,.edu-card,.fact,.j-card,.life-note,.hero-photo');
+    targets.forEach(function(el){
+      el.classList.add('has-ripple');
+      var timer=null, rip=null;
+      function start(e){
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX||r.left+r.width/2)-r.left, y=(e.clientY||r.top+r.height/2)-r.top;
+        timer = setTimeout(function(){
+          rip = document.createElement('span'); rip.className='press-ripple';
+          var size = Math.max(r.width, r.height)*1.6;
+          rip.style.width = rip.style.height = size+'px';
+          rip.style.left = x+'px'; rip.style.top = y+'px';
+          el.appendChild(rip);
+          setTimeout(function(){ if(rip&&rip.parentNode) rip.parentNode.removeChild(rip); rip=null; }, 1150);
+        }, 170);
+      }
+      function cancel(){ if(timer){ clearTimeout(timer); timer=null; } }
+      el.addEventListener('pointerdown', start);
+      el.addEventListener('pointerup', cancel);
+      el.addEventListener('pointerleave', cancel);
+      el.addEventListener('pointercancel', cancel);
+    });
+  })();
+
+  /* ---------- Lightbox pinch / wheel zoom + swipe ---------- */
+  (function(){
+    var lb = document.getElementById('lightbox'); if(!lb) return;
+    var img = document.getElementById('lb-img'); if(!img) return;
+    var scale=1, tx=0, ty=0;
+    var pointers = new Map(); var pinchD0=0, scale0=1;
+    function applyT(){ img.style.transform = 'translate('+tx+'px,'+ty+'px) scale('+scale+')'; }
+    function reset(){ scale=1; tx=0; ty=0; applyT(); }
+    new MutationObserver(function(){ if(!lb.classList.contains('open')) reset(); }).observe(lb, {attributes:true, attributeFilter:['class']});
+    /* reset zoom whenever image changes */
+    new MutationObserver(function(){ reset(); }).observe(img, {attributes:true, attributeFilter:['src']});
+    lb.addEventListener('wheel', function(e){
+      if(!lb.classList.contains('open')) return;
+      e.preventDefault();
+      scale = Math.max(1, Math.min(4, scale * (e.deltaY<0 ? 1.12 : 0.89)));
+      if(scale===1){ tx=0; ty=0; }
+      applyT();
+    }, {passive:false});
+    img.addEventListener('pointerdown', function(e){ pointers.set(e.pointerId, {x:e.clientX,y:e.clientY}); if(pointers.size===2){ var pts=Array.from(pointers.values()); pinchD0=Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y); scale0=scale; } img.setPointerCapture(e.pointerId); });
+    img.addEventListener('pointermove', function(e){
+      if(!pointers.has(e.pointerId)) return;
+      var prev = pointers.get(e.pointerId);
+      pointers.set(e.pointerId, {x:e.clientX,y:e.clientY});
+      if(pointers.size===1 && scale>1){ tx += e.clientX-prev.x; ty += e.clientY-prev.y; applyT(); }
+      if(pointers.size===2){ var pts=Array.from(pointers.values()); var d=Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y); if(pinchD0>0){ scale=Math.max(1, Math.min(4, scale0*d/pinchD0)); applyT(); } }
+    });
+    function endP(e){ pointers.delete(e.pointerId); if(pointers.size<2) pinchD0=0; if(scale<1.05 && pointers.size===0){ /* keep */ } }
+    img.addEventListener('pointerup', endP);
+    img.addEventListener('pointercancel', endP);
+    img.addEventListener('dblclick', function(){ if(scale>1) reset(); else { scale=2; applyT(); } });
+    /* Swipe navigation in the lightbox is handled by the existing lightbox script (touch swipe + arrows + keyboard). */
+  })();
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<script>
+(function(){
+  var useMobile = window.matchMedia('(max-width: 820px)').matches;
+  var conn = navigator.connection;
+  if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) useMobile = true;
+  document.querySelectorAll('video.vid-adaptive').forEach(function(v){
+    var hlsSrc = v.getAttribute('data-hls');
+    var streamed = false;
+    if (hlsSrc) {
+      if (v.canPlayType('application/vnd.apple.mpegurl')) {
+        /* iOS / Safari: native HLS, segments load progressively, no Range needed */
+        var s0 = v.querySelector('source');
+        if (s0) s0.remove();
+        v.src = hlsSrc;
+        streamed = true;
+      } else if (window.Hls && Hls.isSupported()) {
+        var hls = new Hls({ startLevel: 0, capLevelToPlayerSize: true, maxBufferLength: 30 });
+        hls.loadSource(hlsSrc);
+        hls.attachMedia(v);
+        hls.on(Hls.Events.ERROR, function(evt, data){
+          if (data && data.fatal) { try { hls.destroy(); } catch(e){} fallbackMp4(); }
+        });
+        streamed = true;
+      }
+    }
+    function fallbackMp4(){
+      if (!useMobile) { v.load(); return; }
+      var m = v.getAttribute('data-mobile-src');
+      if (!m) return;
+      var s = v.querySelector('source');
+      if (s) s.src = m; else v.src = m;
+      v.load();
+    }
+    if (!streamed) fallbackMp4();
+  });
+})();
+</script>
+<script>
+(function(){
+  var stage = document.getElementById('pixel-stage');
+  if (!stage) return;
+  var mini = document.getElementById('px-mini');
+  var cat = document.getElementById('px-cat');
+  var mb = document.getElementById('px-mini-bubble');
+  var cb = document.getElementById('px-cat-bubble');
+  var dotsBox = document.getElementById('px-dots');
+  var outfitBtns = document.querySelectorAll('#px-outfits button');
+  function lang(){
+    var l = document.documentElement.lang;
+    return l === 'zh-Hant' ? 'zh' : (l === 'zh-Hans' ? 'sc' : 'en');
+  }
+  var OUTFITS = [
+    { src:'assets/pixel-miao-casual.png', say:{ en:"Hi, I'm Miao", zh:'你好，我是 Miao', sc:'你好，我是 Miao' } },
+    { src:'assets/pixel-miao-suit.png',    say:{ en:'See you at the interpreting venue', zh:'口譯現場見', sc:'口译现场见' } },
+    { src:'assets/pixel-miao-work.png',    say:{ en:'Working…', zh:'工作中…', sc:'工作中…' }, work:true },
+    { src:'assets/pixel-miao-diving.png',  say:{ en:"Let's go dive", zh:"Let's go dive", sc:"Let's go dive" }, dive:true }
+  ];
+  var CATS = ['assets/pixel-cat-dark.png','assets/pixel-cat-tabby.png','assets/pixel-cat-white.png'];
+  var CAT_SAY = {
+    en:['Meow~','I will dive with you','Pet me','Have a happy day','Meow meow meow!','Purr purr…'],
+    zh:['喵～','陪你潛水','摸摸我','今天也要開心','喵喵喵！','呼嚕呼嚕…'],
+    sc:['喵～','陪你潜水','摸摸我','今天也要开心','喵喵喵！','呼噜呼噜…']
+  };
+  var TAP = { en:'Tap me to change outfits!', zh:'點我換裝！', sc:'点我换装！' };
+  OUTFITS.forEach(function(o){ var i = new Image(); i.src = o.src; });
+  CATS.forEach(function(s){ var i = new Image(); i.src = s; });
+  var oi = 0, ci = 0, mbT = null, cbT = null, clicks = 0, clickT = null;
+  var dots = [];
+  OUTFITS.forEach(function(_, j){
+    var d = document.createElement('span');
+    d.className = 'px-dot' + (j === 0 ? ' on' : '');
+    dotsBox.appendChild(d);
+    dots.push(d);
+  });
+  function showBubble(el, text){ el.textContent = text; el.classList.add('show'); }
+  function spawnBubble(){
+    var b = document.createElement('div');
+    b.className = 'px-bub';
+    var s = 8 + Math.random() * 16;
+    b.style.width = b.style.height = s + 'px';
+    b.style.left = (16 + Math.random() * 22) + '%';
+    b.style.bottom = (stage.clientHeight * 0.45 + Math.random() * 34) + 'px';
+    stage.appendChild(b);
+    setTimeout(function(){ b.remove(); }, 1700);
+  }
+  function hearts(x, y){
+    ['💗','✨','💛'].forEach(function(h, k){
+      var s = document.createElement('span');
+      s.className = 'px-fx';
+      s.textContent = h;
+      s.style.left = (x - 10 + k * 16) + 'px';
+      s.style.top = y + 'px';
+      stage.appendChild(s);
+      setTimeout(function(){ s.remove(); }, 1200);
+    });
+  }
+  function setOutfit(i, announce){
+    oi = ((i % OUTFITS.length) + OUTFITS.length) % OUTFITS.length;
+    var o = OUTFITS[oi];
+    mini.src = o.src;
+    mini.classList.toggle('work', !!o.work);
+    mini.classList.toggle('bob', !!o.work);
+    mb.classList.toggle('work', !!o.work);
+    outfitBtns.forEach(function(b, j){ b.classList.toggle('on', j === oi); });
+    dots.forEach(function(d, j){ d.classList.toggle('on', j === oi); });
+    if (announce){
+      showBubble(mb, o.say[lang()]);
+      clearTimeout(mbT);
+      mbT = setTimeout(function(){ mb.classList.remove('show'); }, 2200);
+      mini.classList.remove('jump');
+      void mini.offsetWidth;
+      mini.classList.add('jump');
+      if (o.dive) for (var k = 0; k < 7; k++) spawnBubble();
+    }
+  }
+  function catSay(){
+    var lines = CAT_SAY[lang()];
+    showBubble(cb, lines[Math.floor(Math.random() * lines.length)]);
+    clearTimeout(cbT);
+    cbT = setTimeout(function(){ cb.classList.remove('show'); }, 2000);
+  }
+  function setCat(i){
+    ci = ((i % CATS.length) + CATS.length) % CATS.length;
+    cat.src = CATS[ci];
+    catSay();
+  }
+  function pokeCat(x, y){
+    cat.classList.remove('bounce');
+    void cat.offsetWidth;
+    cat.classList.add('bounce');
+    hearts(x, y);
+    catSay();
+    clicks++;
+    clearTimeout(clickT);
+    clickT = setTimeout(function(){ clicks = 0; }, 900);
+    if (clicks >= 3){ clicks = 0; setCat(ci + 1); }
+  }
+  mini.addEventListener('click', function(){ setOutfit(oi + 1, true); });
+  mini.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setOutfit(oi + 1, true); }
+  });
+  outfitBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setOutfit(parseInt(b.getAttribute('data-outfit'), 10), true); });
+  });
+  cat.addEventListener('click', function(e){
+    var r = stage.getBoundingClientRect();
+    pokeCat(e.clientX - r.left, e.clientY - r.top - 10);
+  });
+  cat.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      var r = stage.getBoundingClientRect();
+      var cr = cat.getBoundingClientRect();
+      pokeCat(cr.left - r.left + cr.width / 2, cr.top - r.top);
+    }
+  });
+  document.getElementById('px-cat-btn').addEventListener('click', function(){ setCat(ci + 1); });
+  stage.addEventListener('pointermove', function(e){
+    var cr = cat.getBoundingClientRect();
+    var catCx = cr.left + cr.width / 2;
+    var left = e.clientX < catCx;
+    cat.style.transform = 'scaleX(' + (left ? 1 : -1) + ') rotate(' + (left ? -2 : 2) + 'deg)';
+  });
+  setOutfit(0, false);
+  showBubble(mb, TAP[lang()]);
+  showBubble(cb, CAT_SAY[lang()][0]);
+  setTimeout(function(){ mb.classList.remove('show'); cb.classList.remove('show'); }, 2600);
+  var wrap = stage.parentElement;
+  var toggle = document.getElementById('px-toggle');
+  var TOGGLE_TXT = { en:['Hide','Show'], zh:['收起','展開'], sc:['收起','展开'] };
+  function syncToggle(){
+    if (!toggle) return;
+    var closed = wrap.classList.contains('closed');
+    var t = TOGGLE_TXT[lang()];
+    toggle.textContent = closed ? t[1] : t[0];
+    toggle.setAttribute('aria-expanded', closed ? 'false' : 'true');
+  }
+  if (toggle){
+    toggle.addEventListener('click', function(){ wrap.classList.toggle('closed'); syncToggle(); });
+    ['btn-en','btn-zh','btn-sc'].forEach(function(id){
+      var b = document.getElementById(id);
+      if (b) b.addEventListener('click', syncToggle);
+    });
+    syncToggle();
+  }
+})();
+</script>
+
+</body>
+</html>
